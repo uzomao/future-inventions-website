@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Role | Future Inventions (preview)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<section class="hero inner">
+  <div class="wrap">
+    <div data-header></div>
+    <div class="intro"><a class="back mono" href="hiring.html">← All roles</a><br>
+      <span class="where mono"><span id="status">Role</span></span>
+      <h1 style="margin-top:22px"><span id="title">Loading…</span></h1>
+      <p class="lede"><span id="line"></span></p><div class="btns" id="apply" style="margin-top:28px"></div></div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="assets/sprite.svg#adk-dwennimmen"/></svg>
+</section>
+
+<main class="block"><div class="wrap detail">
+    <aside><dl class="facts" id="facts" style="margin-top:0"></dl></aside>
+    <article class="prose event-text" id="body"></article>
+  </div></main>
+
+<div data-footer></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="assets/images.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var slug = new URLSearchParams(location.search).get('r');
+  FI.getRoles().then(function (roles) {
+    var r = roles.filter(function (x) { return x.slug === slug; })[0];
+    if (!r) throw new Error('no role');
+    document.title = r.title + ' | Future Inventions (preview)';
+    $('title').textContent = r.title;
+    $('status').textContent = r.open ? 'Open · closes ' + r.closesText : 'Applications closed';
+    $('line').textContent = r.programme;
+    var buttons = (r.open ? '<a class="btn eventbrite" href="' + FI.esc(r.applyUrl) + '" target="_blank" rel="noopener noreferrer">Apply ↗</a>' : '') +
+      '<a class="btn" href="' + FI.esc(r.description) + '" target="_blank" rel="noopener noreferrer">Full job description ↗</a>';
+    $('apply').innerHTML = buttons;
+    $('facts').innerHTML = [['Type', r.type], ['Dates', r.dates], ['Place', r.place], ['Time', r.time], ['Pay', r.pay], ['Applications', r.open ? 'Close ' + r.closesText : 'Closed ' + r.closesText]]
+      .map(function (f) { return '<dt>' + f[0] + '</dt><dd>' + FI.esc(f[1]) + '</dd>'; }).join('');
+    return FI.getPage(r.source).then(function (d) {
+      // The text comes from the current Hiring page; its opening block is already shown above.
+      var parts = d.body.split(/\n\s*- - -\s*\n/).slice(1);
+      if (!r.open) parts = parts.filter(function (p) { return !/How to Apply/i.test(p); })
+        .map(function (p) { return p.replace(/^.*Applications close:.*$/m, ''); });
+      $('body').innerHTML = FI.md(parts.join('\n\n'));
+    });
+  }).catch(function (e) {
+    console.error(e);
+    $('title').textContent = 'Role not found';
+    $('body').innerHTML = '<p>See <a href="hiring.html">all roles</a>.</p>';
+  });
+})();
+</script>
+</body>
+</html>

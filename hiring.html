@@ -1,62 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/styles.css">
-  <meta name="description" content="Hiring at Future Inventions Lab.">
-  <title>Hiring | Future Inventions Lab</title>
-  <style>
-    .hiring-page {
-      max-width: 760px;
-      padding: 2rem 0;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 1rem;
-    }
-
-    #hiring-content {
-      white-space: pre-wrap;
-    }
-
-    @media (max-width: 768px) {
-      .hiring-page {
-        padding: 2rem 1rem;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiring | Future Inventions (preview)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <main class="hiring-page">
-    <a class="back-link" href="/">← Future Inventions</a>
-    <section aria-live="polite">
-      <h1 id="hiring-title">Hiring</h1>
-      <div id="hiring-content" class="project-body"></div>
-    </section>
-  </main>
-  <script src="/projects/markdown.js"></script>
-  <script>
-    async function loadHiringPage() {
-      const title = document.getElementById('hiring-title');
-      const content = document.getElementById('hiring-content');
+<section class="hero inner">
+  <div class="wrap">
+    <div data-header></div>
+    <div class="intro"><a class="back mono" href="work-with-us.html">← Work with us</a><br>
+      <span class="where mono">Join us</span>
+      <h1 style="margin-top:22px">Roles at <span class="hl">Future Inventions</span></h1>
+      <p class="lede">Paid roles and freelance work with us. Each role has its own page you can share.</p></div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="assets/sprite.svg#adk-dwennimmen"/></svg>
+</section>
 
-      try {
-        const response = await fetch('/_pages/hiring.json');
-        if (!response.ok) throw new Error('Failed to load Hiring page');
+<main class="block"><div class="wrap">
+    <span class="kicker">Open now</span><div id="open"></div>
+    <div id="closedWrap" hidden style="margin-top:70px"><span class="kicker">Recently closed</span><div id="closed"></div></div>
+  </div></main>
 
-        const data = await response.json();
-        title.textContent = data.title;
-        document.title = `${data.title} | Future Inventions Lab`;
-        content.replaceChildren(renderPageMarkdown(data.body));
-      } catch (error) {
-        console.error(error);
-        content.textContent = 'We could not load this page. Please try again later.';
-      }
-    }
-
-    loadHiringPage();
-  </script>
+<div data-footer></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="assets/images.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  FI.getRoles().then(function (roles) {
+    var open = roles.filter(function (r) { return r.open; }), shut = roles.filter(function (r) { return !r.open; });
+    document.getElementById('open').innerHTML = open.map(FI.roleCard).join('') ||
+      '<div class="next-banner" style="margin-top:0"><div><h3 style="font-size:32px">No open roles right now</h3><p style="margin:8px 0 0">Join the mailing list to hear about the next one.</p></div><a class="btn" href="https://mailchi.mp/308351e614ad/sign-up-to-future-inventionss-mailing-list" target="_blank" rel="noopener noreferrer">Subscribe</a></div>';
+    document.getElementById('closed').innerHTML = shut.map(FI.roleCard).join('');
+    document.getElementById('closedWrap').hidden = !shut.length;
+  }).catch(function (e) { console.error(e); document.getElementById('open').textContent = 'Roles could not be loaded.'; });
+})();
+</script>
 </body>
 </html>

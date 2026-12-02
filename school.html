@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Technology School | Future Inventions (preview)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<section class="hero inner">
+  <div class="wrap">
+    <div data-header></div>
+    <div class="hero-grid photo-hero">
+    <div class="intro"><a class="back mono" href="what-we-do.html">← What we do</a><br>
+      <span class="where mono">London · Abuja · Online</span>
+      <h1 style="margin-top:22px">Community <span class="hl">Technology</span> School</h1>
+      <p class="lede">Exploring technology critically, together. We centre Black people in our programming and welcome everyone with questions.</p></div>
+    <figure class="hero-shot"><img src="/assets/img/photos/group.webp" alt="A large group posing together after a session"></figure>
+    </div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="assets/sprite.svg#adk-sankofa-two"/></svg>
+</section>
+
+<main>
+  <section class="block photos-first" style="padding-bottom:20px"><div class="wrap"><span class="kicker">In the room</span>
+    <h2>What a session <span class="hl">looks like</span></h2>
+    <div class="photos"><img class="rv" src="/assets/img/photos/sharing.webp" alt="Two people passing food at a gathering" loading="lazy"><img class="rv" src="/assets/img/photos/table.webp" alt="People talking around a lamp-lit table" loading="lazy"><img class="rv" src="/assets/img/photos/presenter.webp" alt="A presenter pointing at slides" loading="lazy"><img class="rv" src="/assets/img/photos/speaking.webp" alt="Someone speaking with their hands at a table" loading="lazy"><img class="rv" src="/assets/img/photos/laughing.webp" alt="Two people laughing at a table" loading="lazy"></div>
+  </div></section>
+
+  <section class="block"><div class="wrap"><span class="kicker">How we learn</span><span class="idea mono">Idea · not confirmed</span>
+    <h2>Four ways <span class="hl p">into a question</span></h2>
+    <div class="tiles"><div class="tile sky"><img class="tile-photo" src="/assets/img/photos/lecture.webp" alt="A speaker presenting to a seated audience" loading="lazy"><h3>Lectures</h3><p>An introduction to the topic, its histories and who it affects. No experience needed.</p></div><div class="tile green"><img class="tile-photo" src="/assets/img/photos/reading.webp" alt="People in discussion around a long table" loading="lazy"><h3>Reading groups</h3><p>A short text read together, with room to disagree.</p></div><div class="tile yellow"><img class="tile-photo" src="/assets/img/photos/screening.webp" alt="An audience facing a projector screen" loading="lazy"><h3>Film screenings</h3><p>Watch, then talk about what the film imagines.</p></div><div class="tile pink"><img class="tile-photo" src="/assets/img/photos/workshop.webp" alt="People making something together at a table" loading="lazy"><h3>Design workshops</h3><p>Make something: a dataset, a web page, a future.</p></div></div>
+  </div></section>
+
+  <section class="block insta"><div class="wrap"><span class="kicker">Programme cycles</span>
+    <h2>What we've asked so far</h2>
+    <div class="tiles">
+      <div class="tile white"><span class="tag mono">2024–25</span><h3>What Is Technology?</h3><p>Digital colonialism, non-Western lineages of science, digital subcultures and speculative technological futures.</p></div>
+      <div class="tile yellow"><span class="tag mono">2025–26</span><h3>The Machine &amp; Me</h3><p>Critical AI literacy: how it works, whose knowledge it draws on, and what alternatives might exist.</p></div>
+      <div class="tile dashed"><span class="idea mono">Idea · not confirmed</span><h3>Next cycle</h3><p>Theme and dates to be announced. Suggest a question you want us to take on.</p><a class="btn" href="https://mailchi.mp/308351e614ad/sign-up-to-future-inventionss-mailing-list" target="_blank" rel="noopener noreferrer">Hear first</a></div>
+    </div>
+  </div></section>
+
+  <section class="nums"><div class="wrap"><div class="row three">
+    <div class="num"><div class="n">24</div><p>events across two programme cycles</p></div>
+    <div class="num"><div class="n">500+</div><p>people in our audience</p></div>
+    <div class="num"><div class="n">46%</div><p>come back to another event</p></div>
+  </div></div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="events-head"><div><span class="kicker">From the school</span><h2>Recent <span class="hl">gatherings</span></h2></div><a class="btn dark" href="events.html">All events</a></div>
+    <div class="list" id="recent"></div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap"><span class="kicker">Syllabi</span>
+    <h2>Resource <span class="hl g">lists</span></h2>
+    <div id="resources"></div>
+  </div></section>
+</main>
+
+<div data-footer></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="assets/images.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  FI.getEvents().then(function (list) {
+    document.getElementById('recent').innerHTML = list.slice(0, 3).map(FI.eventCard).join('');
+    FI.reveal();
+  }).catch(function (e) { console.error(e); });
+  FI.getPage('_projects/community-technology-school').then(function (d) {
+    document.getElementById('resources').innerHTML = d.body.split(/\n\s*- - -\s*\n/).map(function (part) {
+      var m = part.trim().match(/^# (.+?) Resource List\s*\n([\s\S]*)$/);
+      return m ? '<details class="fold"><summary>' + FI.esc(m[1].replace(/:$/, '')) + '</summary><div class="prose">' + FI.md(m[2].replace(/!\[[^\]]*\]\([^)]*\)/g, '')) + '</div></details>' : '';
+    }).join('');
+  }).catch(function (e) { console.error(e); });
+})();
+</script>
+</body>
+</html>
