@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events | Future Inventions (preview)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<section class="hero inner">
+  <div class="wrap">
+    <div data-header></div>
+    <div class="intro"><span class="where mono">London · Abuja · Online</span>
+      <h1 style="margin-top:22px">Events: <span class="hl">gather, learn,</span> imagine</h1>
+      <p class="lede">Lectures, reading groups, film screenings and hands-on design workshops.</p></div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="assets/sprite.svg#adk-adinkrahene"/></svg>
+</section>
+
+<main class="block">
+  <div class="wrap">
+    <span class="kicker">Upcoming</span>
+    <div id="upcoming"></div>
+
+    <div style="margin-top:80px">
+      <span class="kicker">Archive</span>
+      <h2>Past <span class="hl p">events</span></h2>
+      <div class="filters" role="group" aria-label="Filter by place">
+        <button type="button" aria-pressed="true" data-city="">All</button>
+        <button type="button" aria-pressed="false" data-city="London">London</button>
+        <button type="button" aria-pressed="false" data-city="Abuja">Abuja</button>
+        <button type="button" aria-pressed="false" data-city="Online">Online</button>
+      </div>
+      <div id="past" aria-live="polite"><p class="empty">Loading events…</p></div>
+    </div>
+  </div>
+</main>
+<div data-footer></div>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var past = document.getElementById('past'), upcoming = document.getElementById('upcoming'), all = [];
+  function draw(city) {
+    var shown = all.filter(function (e) { return !city || e.city === city; });
+    var years = [];
+    shown.forEach(function (e) { if (years.indexOf(e.year) < 0) years.push(e.year); });
+    past.innerHTML = years.map(function (y) {
+      return '<h3 class="year">' + y + '</h3><div class="list">' +
+        shown.filter(function (e) { return e.year === y; }).map(FI.eventCard).join('') + '</div>';
+    }).join('') || '<p class="empty">No events here yet.</p>';
+    FI.reveal();
+  }
+  document.querySelector('.filters').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    draw(b.dataset.city);
+  });
+  FI.getEvents().then(function (list) {
+    var now = new Date(), today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    var next = list.filter(function (e) { return e.day >= today; }).reverse();
+    upcoming.innerHTML = next.length ? '<div class="list">' + next.map(FI.eventCard).join('') + '</div>'
+      : '<div class="next-banner" style="margin-top:0"><div><span class="tag y mono">NEXT</span><h3 style="margin-top:12px">The Lab: fellowship opens 2027</h3><p style="margin:8px 0 0">No dated events right now. Lab details are announced in January 2027.</p></div><a class="btn" href="https://mailchi.mp/308351e614ad/sign-up-to-future-inventionss-mailing-list" target="_blank" rel="noopener noreferrer">Get the update</a></div>';
+    all = list.filter(function (e) { return e.day < today; });
+    draw('');
+  }).catch(function (err) { console.error(err); past.innerHTML = '<p class="empty">Events could not be loaded.</p>'; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who we are | Future Inventions (preview)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<section class="hero inner">
+  <div class="wrap">
+    <div data-header></div>
+    <div class="intro"><span class="where mono">London · Abuja · Online</span>
+      <h1 style="margin-top:22px">A collective <span class="hl">tech school</span>, seen through an afrocentric lens</h1></div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="assets/sprite.svg#adk-nkyinkyim"/></svg>
+</section>
+
+<main>
+  <div class="wrap wide-photo" id="photo"></div>
+  <section class="block"><div class="wrap"><span class="kicker">Who we are</span><div class="prose about-intro" id="intro">Loading…</div></div></section>
+  <section class="principles"><div class="wrap"><span class="kicker" style="color:var(--yellow)">What we hold to</span><h2>We at <span class="hl g" style="color:var(--ink)">Future Inventions</span></h2><div id="principles"></div></div></section>
+  <section class="block"><div class="wrap"><span class="kicker">The team</span><h2>Who's <span class="hl p">behind it</span></h2><div class="team" id="team"></div></div></section>
+</main>
+<div data-footer></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var marks = ['sankofa-two', 'ananse-ntontan', 'mate-masie'];
+  FI.getPage('_pages/about').then(function (d) {
+    // The current About text is one block, divided by "- - -": intro, principles, then one part per person.
+    var parts = d.body.split(/\n\s*- - -\s*\n/);
+    if (d.thumbnail) $('photo').innerHTML = '<img src="' + FI.esc(d.thumbnail) + '" alt="Future Inventions">';
+    // The intro is written as one block, so show each sentence as its own paragraph.
+    $('intro').innerHTML = FI.md(parts[0].trim().replace(/([.!?])\s+(?=[A-Z])/g, '$1\n\n'));
+    $('principles').innerHTML = FI.md((parts[1] || '').replace(/^\s*We at Future Inventions:\s*/, ''));
+    var ul = $('principles').querySelector('ul'), notes = document.createElement('div');
+    if (ul) { notes.className = 'notes'; while (ul.nextSibling) notes.appendChild(ul.nextSibling); $('principles').appendChild(notes); }
+    $('team').innerHTML = parts.slice(2).map(function (p, i) {
+      var lines = p.replace(/^\s*The team:\s*/, '').trim().split('\n'), name = lines.shift();
+      return '<div class="person-card"><div class="mark"><svg class="adk" aria-hidden="true"><use href="assets/sprite.svg#adk-' + marks[i % 3] + '"/></svg></div>' +
+        '<h3>' + FI.esc(name) + '</h3><div class="prose">' + FI.md(lines.join('\n').trim()) + '</div></div>';
+    }).join('');
+  }).catch(function (err) { console.error(err); $('intro').textContent = 'This page could not be loaded.'; });
+})();
+</script>
+</body>
+</html>

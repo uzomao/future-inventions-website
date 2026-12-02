@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work with us | Future Inventions (preview)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<section class="hero inner">
+  <div class="wrap">
+    <div data-header></div>
+    <div class="hero-grid photo-hero">
+      <div class="intro"><span class="where mono">London · Abuja · Online</span>
+        <h1 style="margin-top:22px">Work <span class="hl">with us</span></h1>
+        <p class="lede" id="intro">As we grow, we are open to hosting gatherings and sharing our knowledge in different ways.</p>
+        <div class="btns" style="margin-top:28px"><a class="btn" href="#enquire">Tell us your idea ↓</a></div></div>
+      <figure class="hero-shot"><img src="assets/photos/lecture.jpg" alt="A speaker presenting to a seated audience"></figure>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="block"><div class="wrap"><span class="kicker">What you can ask us about</span><br>
+    <span class="idea mono">Descriptions are ideas · not confirmed</span>
+    <h2>Four ways to <span class="hl p">team up</span></h2>
+    <div class="tiles" id="offers"></div>
+  </div></section>
+
+  <section class="block insta" id="enquire"><div class="wrap enquire">
+    <span class="kicker">Get in touch</span>
+    <h2>Tell us <span class="hl" style="background:linear-gradient(transparent 12%,#fff 12% 90%,transparent 90%)">your idea</span></h2>
+    <p id="prompt">If you are interested, please fill in the form below:</p>
+    <div class="form-card">
+      <iframe data-tally-src="https://tally.so/embed/q5LJ0d?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="400" frameborder="0" title="Work with Future Inventions"></iframe>
+    </div>
+    <p class="mono">Form not showing? <a href="https://tally.so/r/q5LJ0d" target="_blank" rel="noopener noreferrer">Open it on Tally ↗</a> or <a href="mailto:futureinventions.lab@gmail.com">email us</a>.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="next-banner" style="margin-top:0"><div><span class="tag y mono">JOIN THE TEAM</span><h3 style="margin-top:12px">Looking for a paid role?</h3></div><a class="btn" href="hiring.html">See hiring →</a></div>
+  </div></section>
+</main>
+
+<div data-footer></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://tally.so/widgets/embed.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  // Symbol, colour and short description for each kind of request, in the order of the content file.
+  var extras = [
+    ['sankofa-two', 'sky', 'A session for your team, class or community on how technology works and who it serves.'],
+    ['adinkrahene', 'green', 'Talks, screenings, reading groups or a series, designed with you.'],
+    ['mate-masie', 'yellow', 'Panels, keynotes and conversations on technology and imagination.'],
+    ['ananse-ntontan', 'pink', 'Research, design or writing made for a question you care about.']
+  ];
+  function draw(list) {
+    document.getElementById('offers').innerHTML = list.map(function (name, i) {
+      var x = extras[i] || ['nkyinkyim', 'white', ''];
+      return '<div class="tile ' + x[1] + '"><svg class="adk offer-mark" aria-hidden="true"><use href="assets/sprite.svg#adk-' + x[0] + '"/></svg><h3>' + FI.esc(name) + '</h3><p>' + x[2] + '</p></div>';
+    }).join('');
+  }
+  FI.getPage('_pages/work-with-us').then(function (d) {
+    document.getElementById('intro').textContent = d.introduction.replace(/\s*You can reach out to us about:\s*$/, '');
+    document.getElementById('prompt').textContent = d.form_prompt;
+    draw(d.opportunities);
+  }).catch(function (e) { console.error(e); document.getElementById('offers').textContent = 'This list could not be loaded.'; });
+})();
+</script>
+</body>
+</html>
