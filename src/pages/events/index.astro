@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEvents } from '../../lib/content.js';
+const events = getEvents();
+const years = [...new Set(events.map((e) => e.year))];
+---
+<Base title="Events">
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><span class="where mono">London · Abuja · Online</span>
+      <h1 style="margin-top:22px">Events: <span class="hl">gather, learn,</span> imagine</h1>
+      <p class="lede">Lectures, reading groups, film screenings and hands-on design workshops.</p></div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-adinkrahene"/></svg>
+</section>
+
+<main class="block">
+  <div class="wrap">
+    <span class="kicker">Upcoming</span>
+    <div id="upcoming">
+      <div class="list" hidden></div>
+      <div class="next-banner" data-none style="margin-top:0"><div><span class="tag y mono">NEXT</span><h3 style="margin-top:12px">The Lab: fellowship opens 2027</h3><p style="margin:8px 0 0">No dated events right now. Lab details are announced in January 2027.</p></div><a class="btn" href="https://mailchi.mp/308351e614ad/sign-up-to-future-inventionss-mailing-list" target="_blank" rel="noopener noreferrer">Get the update</a></div>
+    </div>
+
+    <div class="book-cta invite">
+      <div><h2>Want to bring one of these workshops to your community, venue or organisation?</h2><p>Reach out and we can adapt it for you.</p></div>
+      <a class="btn dark" href="/work-with-us/#enquire">Work with us →</a>
+    </div>
+
+    <div style="margin-top:80px">
+      <span class="kicker">Archive</span>
+      <h2>Past <span class="hl p">events</span></h2>
+      <div class="filters" role="group" aria-label="Filter by place">
+        <button type="button" aria-pressed="true" data-city="">All</button>
+        <button type="button" aria-pressed="false" data-city="London">London</button>
+        <button type="button" aria-pressed="false" data-city="Abuja">Abuja</button>
+        <button type="button" aria-pressed="false" data-city="Online">Online</button>
+      </div>
+      <div id="past" aria-live="polite">
+        {years.map((year) => <section data-group><h3 class="year">{year}</h3><div class="list">{events.filter((e) => e.year === year).map((e) => <EventCard event={e} />)}</div></section>)}
+        <p class="empty" data-empty hidden>No events here yet.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  // Sorting into upcoming and past happens in the browser, so it stays right between builds.
+  const past = document.getElementById('past'), upcoming = document.querySelector('#upcoming .list');
+  const today = new Date().toLocaleDateString('en-CA');
+  const next = [...past.querySelectorAll('.ev')].filter((e) => e.dataset.day >= today);
+  next.reverse().forEach((e) => upcoming.append(e));
+  upcoming.hidden = !next.length;
+  document.querySelector('#upcoming [data-none]').hidden = !!next.length;
+  const draw = (city) => {
+    past.querySelectorAll('.ev').forEach((e) => { e.hidden = !!city && e.dataset.city !== city; });
+    past.querySelectorAll('[data-group]').forEach((g) => { g.hidden = !g.querySelector('.ev:not([hidden])'); });
+    past.querySelector('[data-empty]').hidden = !!past.querySelector('.ev:not([hidden])');
+  };
+  document.querySelector('.filters').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    draw(b.dataset.city);
+  });
+  draw('');
+</script>
+</Base>

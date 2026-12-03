@@ -1,0 +1,7 @@
+---
+const { event: e } = Astro.props;
+---
+<a class="ev rv" href={`/events/${e.slug}/`} data-city={e.city} data-day={e.day} data-year={e.year}>
+  <div class="shot"><img src={e.image} alt="" loading="lazy"></div>
+  <div class="meta"><span class="tag mono">{e.dateText}</span><h3>{e.title}</h3><span class="mono">{e.venue === 'Virtual' ? 'Online' : e.venue}</span></div>
+</a>

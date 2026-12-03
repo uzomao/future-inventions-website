@@ -1,26 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Lab | Future Inventions (preview)</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+<Base title="The Lab">
 <section class="hero inner">
   <div class="wrap">
-    <div data-header></div>
-    <div class="intro"><a class="back mono" href="what-we-do.html">← What we do</a><br>
+    <Header />
+    <div class="intro"><a class="back mono" href="/what-we-do/">← What we do</a><br>
       <span class="where mono">Community Technology Lab · 2027</span>
       <h1 style="margin-top:22px">Three fellows. Ten weeks. <span class="hl">Made for community.</span></h1>
       <p class="lede">A funded, collectively directed period of research and design, ending in a tool or artwork that responds to community needs.</p><div class="btns" style="margin-top:28px"><a class="btn" href="https://mailchi.mp/308351e614ad/sign-up-to-future-inventionss-mailing-list" target="_blank" rel="noopener noreferrer">Get fellowship news</a></div></div>
   </div>
-  <svg class="adk float" aria-hidden="true"><use href="assets/sprite.svg#adk-nkyinkyim"/></svg>
+  <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-nkyinkyim"/></svg>
 </section>
 
 <main>
@@ -52,14 +43,4 @@
     <details class="fold"><summary>Is it paid?</summary><div class="prose"><p>The fellowship is funded. Amounts to be announced.</p></div></details>
   </div></section>
 </main>
-
-<div data-footer></div>
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-<script src="assets/images.js"></script>
-<script src="assets/site.js"></script>
-<script>
-
-</script>
-</body>
-</html>
+</Base>

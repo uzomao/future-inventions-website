@@ -1,27 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home | Future Inventions (preview)</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+<Base title="Home">
 <section class="hero">
   <div class="wrap">
-    <div data-header></div>
+    <Header />
 
     <div class="hero-grid">
       <div>
         <span class="where mono">London · Abuja · Online</span>
         <h1 style="margin-top:22px">We prototype <span class="hl">alternatives</span> to technology as we know it.</h1>
         <p class="lede">A research &amp; development lab, a community tech school, and a community of creative technologists, thinkers and curious people.</p>
-        <div class="btns"><a class="btn" href="#events">See what's on</a><a class="btn dark" href="what-we-do.html">What we do</a></div>
+        <div class="btns"><a class="btn" href="#events">See what's on</a><a class="btn dark" href="/what-we-do/">What we do</a></div>
       </div>
 
       <div class="collage" aria-hidden="true">
@@ -30,8 +21,8 @@
         <img class="person p3" src="/assets/img/cutouts/leopard-woman.webp" alt="">
         <img class="person p2" src="/assets/img/cutouts/presenter-stripes.webp" alt="">
         <img class="sank" src="/assets/img/sankofa.webp" alt="">
-        <svg class="adk float f1"  aria-hidden="true"><use href="assets/sprite.svg#adk-dwennimmen"/></svg>
-        <svg class="adk float f2"  aria-hidden="true"><use href="assets/sprite.svg#adk-aya"/></svg>
+        <svg class="adk float f1"  aria-hidden="true"><use href="/assets/sprite.svg#adk-dwennimmen"/></svg>
+        <svg class="adk float f2"  aria-hidden="true"><use href="/assets/sprite.svg#adk-aya"/></svg>
       </div>
     </div>
   </div>
@@ -42,26 +33,26 @@
     <span class="kicker">What we do</span>
     <h2 class="rv">Four ways we <span class="hl p">imagine technology otherwise</span></h2>
     <div class="cards">
-      <a class="card rv" href="school.html">
-        <svg class="adk sym"  aria-hidden="true"><use href="assets/sprite.svg#adk-sankofa-two"/></svg>
+      <a class="card rv" href="/school/">
+        <svg class="adk sym"  aria-hidden="true"><use href="/assets/sprite.svg#adk-sankofa-two"/></svg>
         <h3>Community Technology School</h3>
         <p>Lectures, reading groups, film screenings and hands-on workshops. 24 events across two cycles, in London, online and Abuja.</p>
         <span class="go">Explore the school →</span>
       </a>
-      <a class="card rv" href="lab.html">
-        <svg class="adk sym"  aria-hidden="true"><use href="assets/sprite.svg#adk-nkyinkyim"/></svg>
+      <a class="card rv" href="/lab/">
+        <svg class="adk sym"  aria-hidden="true"><use href="/assets/sprite.svg#adk-nkyinkyim"/></svg>
         <h3>The Lab</h3>
         <p>A 10-week fellowship in 2027: three fellows, funded and collectively directed, making a tool or artwork that answers a community need.</p>
         <span class="go">About the Lab →</span>
       </a>
-      <a class="card rv" href="book.html">
-        <svg class="adk sym"  aria-hidden="true"><use href="assets/sprite.svg#adk-mate-masie"/></svg>
+      <a class="card rv" href="/book/">
+        <svg class="adk sym"  aria-hidden="true"><use href="/assets/sprite.svg#adk-mate-masie"/></svg>
         <h3>Our Book</h3>
         <p><em>Imagination As Protocol</em>: a 54-page community technology guide with no fixed beginning or end.</p>
         <span class="go">Read about the book →</span>
       </a>
-      <a class="card rv" href="studio.html">
-        <svg class="adk sym"  aria-hidden="true"><use href="assets/sprite.svg#adk-ananse-ntontan"/></svg>
+      <a class="card rv" href="/studio/">
+        <svg class="adk sym"  aria-hidden="true"><use href="/assets/sprite.svg#adk-ananse-ntontan"/></svg>
         <h3>The Studio</h3>
         <p>Where we make provotypes, starting with Network as Infrastructure and Shape Shifter.</p>
         <span class="go">Visit the Studio →</span>
@@ -88,7 +79,7 @@
   <div class="wrap">
     <div class="events-head">
       <div><span class="kicker">Events</span><h2 class="rv">What's on, <span class="hl">and what just happened</span></h2></div>
-      <a class="btn dark" href="events.html">All events</a>
+      <a class="btn dark" href="/events/">All events</a>
     </div>
 
     <div class="next-banner rv">
@@ -97,11 +88,11 @@
     </div>
 
     <div class="ev-grid">
-      <a class="ev rv" href="event.html?e=future-inventions-at-southbank-centre"><svg class="adk badge"  aria-hidden="true"><use href="assets/sprite.svg#adk-adinkrahene"/></svg><div class="shot"><img src="/assets/img/uploads/creativeintelligence-124.webp" alt=""></div>
+      <a class="ev rv" href="/events/future-inventions-at-southbank-centre/"><svg class="adk badge"  aria-hidden="true"><use href="/assets/sprite.svg#adk-adinkrahene"/></svg><div class="shot"><img src="/assets/img/uploads/creativeintelligence-124.webp" alt=""></div>
         <div class="meta"><span class="tag mono">11–13 SEP 2026</span><h3>Future Inventions @ Southbank Centre</h3><span class="mono">Queen Elizabeth Hall, London</span></div></a>
-      <a class="ev rv" href="event.html?e=ai-x-creativity-clinic-london"><svg class="adk badge"  aria-hidden="true"><use href="assets/sprite.svg#adk-sesa-wo-suban"/></svg><div class="shot"><img src="/assets/img/uploads/post_aixcreativity_london.webp" alt=""></div>
+      <a class="ev rv" href="/events/ai-x-creativity-clinic-london/"><svg class="adk badge"  aria-hidden="true"><use href="/assets/sprite.svg#adk-sesa-wo-suban"/></svg><div class="shot"><img src="/assets/img/uploads/post_aixcreativity_london.webp" alt=""></div>
         <div class="meta"><span class="tag mono">30 MAR 2026</span><h3>AI x Creativity Clinic</h3><span class="mono">Newspeak House, London</span></div></a>
-      <a class="ev rv" href="event.html?e=memory-x-ai-datasets-archives-and-knowledge-abuja"><svg class="adk badge"  aria-hidden="true"><use href="assets/sprite.svg#adk-nyansapo"/></svg><div class="shot"><img src="/assets/img/uploads/img_9345.webp" alt=""></div>
+      <a class="ev rv" href="/events/memory-x-ai-datasets-archives-and-knowledge-abuja/"><svg class="adk badge"  aria-hidden="true"><use href="/assets/sprite.svg#adk-nyansapo"/></svg><div class="shot"><img src="/assets/img/uploads/img_9345.webp" alt=""></div>
         <div class="meta"><span class="tag mono">26 FEB 2026</span><h3>Memory x AI: Datasets, Archives and Knowledge</h3><span class="mono">Eden Botanical Gardens, Abuja</span></div></a>
     </div>
   </div>
@@ -124,12 +115,12 @@
     <span class="kicker">Projects</span>
     <h2 class="rv">Things we've <span class="hl p">made together</span></h2>
     <div class="proj-grid">
-      <a class="proj book rv" href="book.html">
+      <a class="proj book rv" href="/book/">
         <img class="book-img" src="/assets/img/uploads/unnamed.webp" alt="Imagination as Protocol: A Community Technology Guide, book cover">
         <h3>Imagination As Protocol</h3>
         <p>Our book: theory, case studies, exercise sheets and resources for imagining technologies otherwise. Multiple covers, so you start wherever you end up.</p>
       </a>
-      <a class="proj art rv" href="studio.html">
+      <a class="proj art rv" href="/studio/">
         <div class="photo"><img src="/assets/img/uploads/img_1160.webp" alt="Lex demonstrating Shape Shifter at the Creative Intelligence Festival, Southbank Centre"></div>
         <h3>Shape Shifter</h3>
         <p>An interactive work that moves with you, mimicking how dance is both innate knowledge and transmitted through gathering and learning from one another.</p>
@@ -144,14 +135,14 @@
     <h2 class="rv">Past events</h2>
   </div>
   <div class="rail">
-    <a href="event.html?e=memory-x-ai-datasets-archives-and-knowledge-london"><div class="shot"><img src="/assets/img/uploads/aixmemory-post-.webp" alt=""></div><span>Memory x AI: Decolonising Data</span><small>FEB 2026 · LONDON</small></a>
-    <a href="event.html?e=ai-x-creativity-clinic-abuja"><div class="shot"><img src="/assets/img/uploads/post_aixcreativity_abuja.webp" alt=""></div><span>AI x Creativity Clinic</span><small>MAR 2026 · ABUJA</small></a>
-    <a href="event.html?e=intro-to-ai-how-machines-think-london"><div class="shot"><img src="/assets/img/uploads/introtoai-london-and-virtual-.webp" alt=""></div><span>Intro to AI: How Machines Think</span><small>NOV 2025 · LONDON + ONLINE</small></a>
-    <a href="event.html?e=intro-to-digital-colonialism-abuja"><div class="shot"><img src="/assets/img/uploads/introtodigitalcolonialismabuja.webp" alt=""></div><span>Intro to Digital Colonialism</span><small>ABUJA</small></a>
-    <a href="event.html?e=electric-dreams-exhibition-visit-tour"><div class="shot"><img src="/assets/img/uploads/electricdreamslondon.webp" alt=""></div><span>Electric Dreams exhibition tour</span><small>LONDON</small></a>
-    <a href="event.html?e=futures-101-designing-our-tech-futures"><div class="shot"><img src="/assets/img/uploads/designingourtechfutureslondon.webp" alt=""></div><span>Futures 101: Designing Our Tech Futures</span><small>LONDON</small></a>
-    <a href="event.html?e=design-workshop-imagining-afro-technological-futures"><div class="shot"><img src="/assets/img/uploads/ancestraltechnologieslondon.webp" alt=""></div><span>Ancestral Technologies</span><small>LONDON</small></a>
-    <a href="event.html?e=the-experimental-web-alternative-visions-of-the-internet-london"><div class="shot"><img src="/assets/img/uploads/theexperimentalweblondon.webp" alt=""></div><span>The Experimental Web</span><small>LONDON</small></a>
+    <a href="/events/memory-x-ai-datasets-archives-and-knowledge-london/"><div class="shot"><img src="/assets/img/uploads/aixmemory-post-.webp" alt=""></div><span>Memory x AI: Decolonising Data</span><small>FEB 2026 · LONDON</small></a>
+    <a href="/events/ai-x-creativity-clinic-abuja/"><div class="shot"><img src="/assets/img/uploads/post_aixcreativity_abuja.webp" alt=""></div><span>AI x Creativity Clinic</span><small>MAR 2026 · ABUJA</small></a>
+    <a href="/events/intro-to-ai-how-machines-think-london/"><div class="shot"><img src="/assets/img/uploads/introtoai-london-and-virtual-.webp" alt=""></div><span>Intro to AI: How Machines Think</span><small>NOV 2025 · LONDON + ONLINE</small></a>
+    <a href="/events/intro-to-digital-colonialism-abuja/"><div class="shot"><img src="/assets/img/uploads/introtodigitalcolonialismabuja.webp" alt=""></div><span>Intro to Digital Colonialism</span><small>ABUJA</small></a>
+    <a href="/events/electric-dreams-exhibition-visit-tour/"><div class="shot"><img src="/assets/img/uploads/electricdreamslondon.webp" alt=""></div><span>Electric Dreams exhibition tour</span><small>LONDON</small></a>
+    <a href="/events/futures-101-designing-our-tech-futures/"><div class="shot"><img src="/assets/img/uploads/designingourtechfutureslondon.webp" alt=""></div><span>Futures 101: Designing Our Tech Futures</span><small>LONDON</small></a>
+    <a href="/events/design-workshop-imagining-afro-technological-futures/"><div class="shot"><img src="/assets/img/uploads/ancestraltechnologieslondon.webp" alt=""></div><span>Ancestral Technologies</span><small>LONDON</small></a>
+    <a href="/events/the-experimental-web-alternative-visions-of-the-internet-london/"><div class="shot"><img src="/assets/img/uploads/theexperimentalweblondon.webp" alt=""></div><span>The Experimental Web</span><small>LONDON</small></a>
   </div>
 </section>
 
@@ -166,9 +157,4 @@
     <div class="person-wrap" aria-hidden="true"><div class="blob"></div><img src="/assets/img/cutouts/table-group.webp" alt=""></div>
   </div>
 </section>
-<div data-footer></div>
-<script src="assets/images.js"></script>
-<script src="assets/site.js"></script>
-
-</body>
-</html>
+</Base>

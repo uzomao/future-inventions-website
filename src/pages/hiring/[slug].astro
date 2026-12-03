@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Symbol from '../../components/Symbol.astro';
+import { getRoles, getPage, sections, md, isOpen } from '../../lib/content.js';
+
+export function getStaticPaths() {
+  return getRoles().map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props;
+const open = isOpen(r);
+// The text comes from the current Hiring page; its opening block is already shown above.
+const parts = sections(getPage(r.source).body).slice(1);
+const openBody = md(parts.join('\n\n'));
+const closedBody = md(parts.filter((p) => !/How to Apply/i.test(p)).map((p) => p.replace(/^.*Applications close:.*$/m, '')).join('\n\n'));
+const facts = [['Type', r.type], ['Dates', r.dates], ['Place', r.place], ['Time', r.time], ['Pay', r.pay]];
+---
+<Base title={r.title}>
+<section class="hero inner" data-closes={r.closes}>
+  <div class="wrap">
+    <Header />
+    <div class="intro"><a class="back mono" href="/hiring/">← All roles</a><br>
+      <span class="where mono"><span data-open hidden={!open}>Open · closes {r.closesText}</span><span data-shut hidden={open}>Applications closed</span></span>
+      <h1 style="margin-top:22px">{r.title}</h1>
+      <p class="lede">{r.programme}</p>
+      <div class="btns" style="margin-top:28px"><a class="btn eventbrite" data-open hidden={!open} href={r.applyUrl} target="_blank" rel="noopener noreferrer">Apply ↗</a><a class="btn" href={r.description} target="_blank" rel="noopener noreferrer">Full job description ↗</a></div></div>
+  </div>
+  <Symbol name="dwennimmen" class="float" />
+</section>
+
+<main class="block"><div class="wrap detail">
+    <aside><dl class="facts" style="margin-top:0">{facts.map(([term, value]) => <><dt>{term}</dt><dd>{value}</dd></>)}<dt>Applications</dt><dd><span data-open hidden={!open}>Close {r.closesText}</span><span data-shut hidden={open}>Closed {r.closesText}</span></dd></dl></aside>
+    <div><article class="prose event-text" data-open hidden={!open} set:html={openBody} /><article class="prose event-text" data-shut hidden={open} set:html={closedBody} /></div>
+  </div></main>
+<script>
+  // A role closes by itself once its closing time has passed, even before the next build.
+  const open = Date.now() < Date.parse(document.querySelector<HTMLElement>('[data-closes]')!.dataset.closes!);
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach((e) => { e.hidden = !open; });
+  document.querySelectorAll<HTMLElement>('[data-shut]').forEach((e) => { e.hidden = open; });
+</script>
+</Base>

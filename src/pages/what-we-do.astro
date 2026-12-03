@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { getPage, img } from '../lib/content.js';
+const areas = Object.fromEntries(['community-technology-school', 'the-lab', 'our-book', 'our-artworks'].map((name) => {
+  const d = getPage('_projects/' + name);
+  return [name, { image: img(d.thumbnail), summary: d.summary }];
+}));
+---
+<Base title="What we do">
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><span class="where mono">London · Abuja · Online</span>
+      <h1 style="margin-top:22px">Four ways we <span class="hl">imagine technology</span> otherwise</h1>
+      <p class="lede">A community tech school, a lab, a book and a studio.</p></div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-ananse-ntontan"/></svg>
+</section>
+
+<main class="block">
+  <div class="wrap" id="areas-list">
+    <article class="area sky" data-page="community-technology-school">
+      <div class="area-img">{areas['community-technology-school'].image && <img src={areas['community-technology-school'].image} alt="" loading="lazy">}</div>
+      <div><svg class="adk sym" aria-hidden="true"><use href="/assets/sprite.svg#adk-sankofa-two"/></svg>
+        <h2>Community Technology School</h2><div class="prose summary">{areas['community-technology-school'].summary || 'Lectures, reading groups, film screenings and hands-on workshops.'}</div>
+        <a class="btn dark" href="/school/">Explore the school →</a></div>
+    </article>
+    <article class="area green" data-page="the-lab">
+      <div class="area-img">{areas['the-lab'].image && <img src={areas['the-lab'].image} alt="" loading="lazy">}</div>
+      <div><svg class="adk sym" aria-hidden="true"><use href="/assets/sprite.svg#adk-nkyinkyim"/></svg>
+        <h2>The Lab</h2><div class="prose summary">{areas['the-lab'].summary || 'A fellowship launching in 2027.'}</div>
+        <a class="btn dark" href="/lab/">About the Lab →</a></div>
+    </article>
+    <article class="area yellow" data-page="our-book">
+      <div class="area-img">{areas['our-book'].image && <img src={areas['our-book'].image} alt="" loading="lazy">}</div>
+      <div><svg class="adk sym" aria-hidden="true"><use href="/assets/sprite.svg#adk-mate-masie"/></svg>
+        <h2>Our Book</h2><div class="prose summary">{areas['our-book'].summary || 'Imagination As Protocol: a community technology guide.'}</div>
+        <a class="btn dark" href="/book/">Read about the book →</a></div>
+    </article>
+    <article class="area pink" data-page="our-artworks">
+      <div class="area-img">{areas['our-artworks'].image && <img src={areas['our-artworks'].image} alt="" loading="lazy">}</div>
+      <div><svg class="adk sym" aria-hidden="true"><use href="/assets/sprite.svg#adk-ananse-ntontan"/></svg>
+        <h2>The Studio</h2><div class="prose summary">Where we make provotypes, starting with Network as Infrastructure and Shape Shifter.</div>
+        <a class="btn dark" href="/studio/">Visit the Studio →</a></div>
+    </article>
+  </div>
+</main>
+</Base>

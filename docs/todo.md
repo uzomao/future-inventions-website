@@ -13,13 +13,13 @@ To decide:
 
 ## Netlify
 
-- Set up a separate Netlify site from this repo, deploying the `lex-wip` branch.
-- Check there that the pages load and that `/docs/` is not reachable.
+- Preview `astro` on Netlify (branch deploy) and check the password page, pages and redirects before it replaces `lex-wip`.
+- Watch credit use: each production deploy costs credits.
 
 ## Before launch (before `lex-wip` replaces `main`)
 
 - Remove the password check (`netlify/edge-functions/password.js`) and the `PREVIEW_PASSWORD` setting in Netlify.
-- Remove the search blocks: the `X-Robots-Tag` header in `netlify.toml` and the `noindex` tag on each page.
+- Remove the search blocks: the `X-Robots-Tag` header in `netlify.toml` and the `noindex` tag in `src/layouts/Base.astro`.
 - Remove the "work in progress" labels and "(preview)" in page titles.
 - Test the redirects for old addresses in `netlify.toml` (`sessions.html?file=…`, `projects/…html`, `artworks`).
 - Have a way for editors to publish. The old Decap CMS (`admin/`) was removed from this branch.
@@ -41,4 +41,4 @@ To decide:
 - `_pages/work-with-us.json` has new wording; pulling that file from `upstream` would overwrite it.
 - Eventbrite links missing on some events.
 - Instagram section on the home page is still a placeholder.
-- Wait for Uzoma's IA, then set up Sanity (see `cms-plan.md` and `page-list-draft.md`).
+- Set up Sanity, starting with Team and Events; the other pages after Uzoma's IA (see `cms-plan.md` and `page-list-draft.md`).

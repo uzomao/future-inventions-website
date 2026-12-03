@@ -3,32 +3,36 @@
 
 Originals are never changed. Run from anywhere after adding images:
     python3 tools/make-webp.py
-Needs cwebp (brew install webp). Writes assets/img/ and assets/images.js.
+Needs cwebp (brew install webp). Writes public/assets/img/ and src/data/images.json.
 """
 import json, os, re, shutil, struct, subprocess, sys, tempfile
 from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'assets', 'img')
+PUBLIC = os.path.join(ROOT, 'public')
+OUT = os.path.join(PUBLIC, 'assets', 'img')
+PAGES = os.path.join(ROOT, 'src', 'pages')
+LIST = os.path.join(ROOT, 'src', 'data', 'images.json')
 EXT = r'\.(?:jpe?g|png)'
 
 def read(path):
     with open(path, encoding='utf-8') as f:
         return f.read()
 
+def pages():
+    return [os.path.join(folder, n) for folder, _, names in os.walk(PAGES) for n in names if n.endswith('.astro')]
+
 def refs():
     found = set()
-    # Images written into the pages and shared script (either the original or an earlier copy).
-    for name in os.listdir(ROOT):
-        if name.endswith('.html'):
-            found.update(re.findall(r'(?:src)="(/images/[^"]+%s|assets/photos/[^"]+%s)"' % (EXT, EXT), read(os.path.join(ROOT, name)), re.I))
+    # Images written into the pages (either the original or an earlier copy).
+    for path in pages():
+        found.update(re.findall(r'src="(/images/[^"]+%s|/?assets/photos/[^"]+%s)"' % (EXT, EXT), read(path), re.I))
     found.add('/images/logo-future-inventions.png')
-    for name in os.listdir(os.path.join(ROOT, 'assets', 'photos')):
+    for name in os.listdir(os.path.join(PUBLIC, 'assets', 'photos')):
         found.add('assets/photos/' + name)
     # Keep earlier entries: pages already pointing at a copy no longer name the original.
-    listing = os.path.join(ROOT, 'assets', 'images.js')
-    if os.path.isfile(listing):
-        found.update(k for k in re.findall(r'^ "([^"]+)":', read(listing), re.M) if os.path.isfile(source(k)))
+    if os.path.isfile(LIST):
+        found.update(k for k in json.loads(read(LIST)) if os.path.isfile(source(k)))
     # Images named in the content files.
     for folder in ('_sessions', '_pages', '_projects'):
         for name in os.listdir(os.path.join(ROOT, folder)):
@@ -43,8 +47,7 @@ def refs():
     return sorted(r for r in found if re.search(EXT + '$', r, re.I) and not r.startswith('http'))
 
 def source(ref):
-    path = unquote(ref)
-    return os.path.join(ROOT, path.lstrip('/')) if path.startswith(('/', 'images/')) else os.path.join(ROOT, path)
+    return os.path.join(PUBLIC, unquote(ref).lstrip('/'))
 
 def exact_case(path):
     while path != ROOT:
@@ -113,19 +116,16 @@ def main():
         before += os.path.getsize(src)
         after += os.path.getsize(dest)
         mapping[key] = '/assets/img/' + stem + '.webp'
-    with open(os.path.join(ROOT, 'assets', 'images.js'), 'w', encoding='utf-8') as f:
-        f.write('// Made by tools/make-webp.py: original image -> smaller WebP copy.\n')
-        f.write('window.FI_IMAGES = ' + json.dumps(mapping, indent=1, sort_keys=True) + ';\n')
+    with open(LIST, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(mapping, indent=1, sort_keys=True))
     # Point images written straight into the pages at their copies.
-    for name in os.listdir(ROOT):
-        if name.endswith('.html'):
-            path = os.path.join(ROOT, name)
-            html = new = read(path)
-            for key, copy in mapping.items():
-                new = new.replace('src="%s"' % key, 'src="%s"' % copy)
-            if new != html:
-                with open(path, 'w', encoding='utf-8') as f:
-                    f.write(new)
+    for path in pages():
+        html = new = read(path)
+        for key, copy in mapping.items():
+            new = new.replace('src="%s"' % key, 'src="%s"' % copy)
+        if new != html:
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(new)
     print('%d images: %.1f MB -> %.1f MB' % (len(mapping), before / 1e6, after / 1e6))
 
 main()

@@ -436,3 +436,6 @@ footer .social .pending { opacity: .55; box-shadow: none; border-style: dashed; 
 .book-cta.invite p { margin: 10px 0 0; }
 /* about: role under each name */
 .person-card .idea.job { margin-bottom: 16px; }
+
+/* hidden things stay hidden, whatever their display rule says */
+[hidden] { display: none !important; }

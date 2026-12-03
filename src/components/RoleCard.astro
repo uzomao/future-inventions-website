@@ -1,0 +1,4 @@
+---
+const { role: r, open } = Astro.props;
+---
+<a class="role" href={`/hiring/${r.slug}/`}><div><span class:list={['tag mono', { y: open }]}>{open ? 'Open' : 'Closed'}</span><h3>{r.title}</h3><span class="mono">{[r.type, r.place, r.dates].join(' · ')}</span></div><span class="btn">View role →</span></a>

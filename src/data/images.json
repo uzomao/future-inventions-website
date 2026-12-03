@@ -1,5 +1,4 @@
-// Made by tools/make-webp.py: original image -> smaller WebP copy.
-window.FI_IMAGES = {
+{
  "/images/cutouts/leopard-woman.png": "/assets/img/cutouts/leopard-woman.webp",
  "/images/cutouts/presenter-stripes.png": "/assets/img/cutouts/presenter-stripes.webp",
  "/images/cutouts/table-group.png": "/assets/img/cutouts/table-group.webp",
@@ -41,4 +40,4 @@ window.FI_IMAGES = {
  "assets/photos/speaking.jpg": "/assets/img/photos/speaking.webp",
  "assets/photos/table.jpg": "/assets/img/photos/table.webp",
  "assets/photos/workshop.jpg": "/assets/img/photos/workshop.webp"
-};
+}

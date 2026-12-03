@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Symbol from '../../components/Symbol.astro';
+import { getEvents, md, today } from '../../lib/content.js';
+
+export function getStaticPaths() {
+  const list = getEvents();
+  return list.map((e, i) => ({ params: { slug: e.slug }, props: { e, older: list[i + 1], newer: list[i - 1] } }));
+}
+const { e, older, newer } = Astro.props;
+const upcoming = e.day >= today();
+const venue = e.venue === 'Virtual' ? 'Online' : e.venue;
+const rows = [['Date', e.dateText], ['Venue', venue]].filter((r) => r[1]);
+const label = (soon) => (soon ? 'Book on Eventbrite' : 'View on Eventbrite') + ' ↗';
+
+// The descriptions use single line breaks between paragraphs, so give each line its own paragraph.
+const body = md(e.body.replace(/\\\n/g, '\n').replace(/\n+/g, '\n\n'))
+  .replace(/<p>(?:\s|&nbsp;|<br \/>)*<\/p>/g, '')
+  // A short paragraph that is all bold is a subheading.
+  .replace(/<p>\s*<strong>([^<]{1,79})<\/strong>\s*<\/p>/g, '<p class="subhead"><strong>$1</strong></p>');
+---
+<Base title={e.title}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><a class="back mono" href="/events/">← All events</a><br>
+      <span class="where mono">{e.dateText + (e.city ? ' · ' + e.city : '')}</span>
+      <h1 style="margin-top:22px">{e.title}</h1>
+      {e.booking && <div class="btns" style="margin-top:28px"><a class="btn eventbrite" data-book href={e.booking} target="_blank" rel="noopener noreferrer">{label(upcoming)}</a></div>}</div>
+  </div>
+  <Symbol name="sesa-wo-suban" class="float" />
+</section>
+
+<main class="block">
+  <div class="wrap">
+    <div class="detail" data-day={e.day}>
+      <aside>
+        {e.image && <div class="poster"><img src={e.image} alt={'Poster or photo for ' + e.title}></div>}
+        <dl class="facts">{rows.map(([term, value]) => <><dt>{term}</dt><dd>{value}</dd></>)}{e.booking && <a class="btn eventbrite" data-book href={e.booking} target="_blank" rel="noopener noreferrer">{label(upcoming)}</a>}</dl>
+      </aside>
+      <div>
+        <article class="prose event-text" set:html={body} />
+        {e.booking && <div class="book-cta"><h2 data-invite>{upcoming ? 'Join us' : 'See the event listing'}</h2><a class="btn eventbrite" data-book href={e.booking} target="_blank" rel="noopener noreferrer">{label(upcoming)}</a></div>}
+      </div>
+    </div>
+    <nav class="pager mono" aria-label="Other events">
+      {older ? <a class="btn" href={`/events/${older.slug}/`}>← {older.title}</a> : <span />}
+      {newer ? <a class="btn" href={`/events/${newer.slug}/`}>{newer.title} →</a> : <span />}
+    </nav>
+  </div>
+</main>
+<script>
+  // Booking wording depends on today's date, which may be later than the last build.
+  const soon = document.querySelector<HTMLElement>('[data-day]')!.dataset.day! >= new Date().toLocaleDateString('en-CA');
+  document.querySelectorAll('[data-book]').forEach((a) => { a.textContent = (soon ? 'Book on Eventbrite' : 'View on Eventbrite') + ' ↗'; });
+  const invite = document.querySelector('[data-invite]');
+  if (invite) invite.textContent = soon ? 'Join us' : 'See the event listing';
+</script>
+</Base>
