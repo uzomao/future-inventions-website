@@ -48,7 +48,7 @@
     $('team').innerHTML = parts.slice(2).map(function (p, i) {
       var lines = p.replace(/^\s*The team:\s*/, '').trim().split('\n'), name = lines.shift();
       return '<div class="person-card"><div class="mark"><svg class="adk" aria-hidden="true"><use href="assets/sprite.svg#adk-' + marks[i % 3] + '"/></svg></div>' +
-        '<h3>' + FI.esc(name) + '</h3><div class="prose">' + FI.md(lines.join('\n').trim()) + '</div></div>';
+        '<h3>' + FI.esc(name) + '</h3><span class="idea job mono">Role to be added</span><div class="prose">' + FI.md(lines.join('\n').trim()) + '</div></div>';
     }).join('');
   }).catch(function (err) { console.error(err); $('intro').textContent = 'This page could not be loaded.'; });
 })();

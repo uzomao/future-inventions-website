@@ -21,7 +21,7 @@ To decide:
 - Remove the password check (`netlify/edge-functions/password.js`) and the `PREVIEW_PASSWORD` setting in Netlify.
 - Remove the search blocks: the `X-Robots-Tag` header in `netlify.toml` and the `noindex` tag on each page.
 - Remove the "work in progress" labels and "(preview)" in page titles.
-- Redirect old addresses (`sessions.html?file=…`, `projects/…html`).
+- Test the redirects for old addresses in `netlify.toml` (`sessions.html?file=…`, `projects/…html`, `artworks`).
 - Have a way for editors to publish. The old Decap CMS (`admin/`) was removed from this branch.
 
 ## Before sharing widely
@@ -30,8 +30,15 @@ To decide:
 - Confirm the content tagged "Idea · not confirmed" with the co-founders.
 - Confirm the Awoma web licence, and Adinkra meanings with an adviser.
 
+## Open call poster
+
+- Poster address: `future-inventions.net/lab`. Until launch the live site (`main`) needs a `_redirects` file containing `/lab /projects/the-lab.html 302` (ask Uzoma), and its Lab page needs the open call details.
+
 ## Content
 
+- Add team roles and Yaa's new bio once editors can publish (About shows "Role to be added").
+- Confirm The Studio description with Yaa and Uzoma.
+- `_pages/work-with-us.json` has new wording; pulling that file from `upstream` would overwrite it.
 - Eventbrite links missing on some events.
 - Instagram section on the home page is still a placeholder.
 - Wait for Uzoma's IA, then set up Sanity (see `cms-plan.md` and `page-list-draft.md`).

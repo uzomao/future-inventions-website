@@ -28,11 +28,12 @@
   var SUBSCRIBE = [MAILCHIMP, 'Subscribe', 'subscribe'];
   var CONTACT = ['mailto:' + EMAIL, 'Contact'];
   var HIRING = ['hiring.html', 'Hiring'];
-  var here = location.pathname.split('/').pop() || 'index.html';
+  var page = function (s) { return s.replace(/\.html$/, ''); };
+  var here = page(location.pathname.split('/').pop() || 'index');
 
   function links(items) {
     return items.map(function (n) {
-      var current = n[0] === here ? ' aria-current="page"' : '';
+      var current = page(n[0]) === here ? ' aria-current="page"' : '';
       var external = /^https?:/.test(n[0]) ? ' target="_blank" rel="noopener noreferrer"' : '';
       return '<a href="' + n[0] + '"' + external + (n[2] ? ' class="' + n[2] + '"' : '') + current + '>' + n[1] + '</a>';
     }).join('');

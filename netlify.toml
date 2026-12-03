@@ -38,3 +38,76 @@
   to = "/404.html"
   status = 404
   force = true
+
+# Old addresses from the current site, so existing links keep working.
+[[redirects]]
+  from = "/sessions"
+  query = { file = ":file" }
+  to = "/event?e=:file"
+  status = 301
+
+[[redirects]]
+  from = "/sessions.html"
+  query = { file = ":file" }
+  to = "/event?e=:file"
+  status = 301
+
+[[redirects]]
+  from = "/artworks"
+  to = "/studio"
+  status = 301
+
+[[redirects]]
+  from = "/artworks.html"
+  to = "/studio"
+  status = 301
+
+[[redirects]]
+  from = "/sessions"
+  to = "/events"
+  status = 301
+
+[[redirects]]
+  from = "/sessions.html"
+  to = "/events"
+  status = 301
+
+[[redirects]]
+  from = "/projects/community-technology-school"
+  to = "/school"
+  status = 301
+
+[[redirects]]
+  from = "/projects/community-technology-school.html"
+  to = "/school"
+  status = 301
+
+[[redirects]]
+  from = "/projects/the-lab"
+  to = "/lab"
+  status = 301
+
+[[redirects]]
+  from = "/projects/the-lab.html"
+  to = "/lab"
+  status = 301
+
+[[redirects]]
+  from = "/projects/our-book"
+  to = "/book"
+  status = 301
+
+[[redirects]]
+  from = "/projects/our-book.html"
+  to = "/book"
+  status = 301
+
+[[redirects]]
+  from = "/projects/our-artworks"
+  to = "/studio"
+  status = 301
+
+[[redirects]]
+  from = "/projects/our-artworks.html"
+  to = "/studio"
+  status = 301

@@ -429,3 +429,10 @@ footer .social .pending { opacity: .55; box-shadow: none; border-style: dashed; 
 @media (max-width: 560px) { .form-card { padding: 14px; } }
 /* the Tally form uses white text, so its card is dark */
 .form-card { background: var(--ink); }
+
+/* events: invitation to bring a workshop elsewhere */
+.book-cta.invite { max-width: none; }
+.book-cta.invite > div { flex: 1 1 420px; }
+.book-cta.invite p { margin: 10px 0 0; }
+/* about: role under each name */
+.person-card .idea.job { margin-bottom: 16px; }

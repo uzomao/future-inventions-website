@@ -17,7 +17,7 @@
     <div data-header></div>
     <div class="intro"><span class="where mono">London · Abuja · Online</span>
       <h1 style="margin-top:22px">Four ways we <span class="hl">imagine technology</span> otherwise</h1>
-      <p class="lede">A community tech school, a lab, a book and artworks.</p></div>
+      <p class="lede">A community tech school, a lab, a book and a studio.</p></div>
   </div>
   <svg class="adk float" aria-hidden="true"><use href="assets/sprite.svg#adk-ananse-ntontan"/></svg>
 </section>
@@ -45,8 +45,8 @@
     <article class="area pink" data-page="our-artworks">
       <div class="area-img"></div>
       <div><svg class="adk sym" aria-hidden="true"><use href="assets/sprite.svg#adk-ananse-ntontan"/></svg>
-        <h2>Our Artworks</h2><div class="prose summary">Network as Infrastructure and Shape Shifter: interactive and printed works shown at Southbank Centre.</div>
-        <a class="btn dark" href="artworks.html">See the artworks →</a></div>
+        <h2>The Studio</h2><div class="prose summary">Where we make provotypes, starting with Network as Infrastructure and Shape Shifter.</div>
+        <a class="btn dark" href="studio.html">Visit the Studio →</a></div>
     </article>
   </div>
 </main>
@@ -62,7 +62,7 @@
   document.querySelectorAll('.area').forEach(function (area) {
     FI.getPage('_projects/' + area.dataset.page).then(function (d) {
       if (d.thumbnail) area.querySelector('.area-img').innerHTML = '<img src="' + FI.esc(FI.img(d.thumbnail)) + '" alt="" loading="lazy">';
-      if (d.summary) area.querySelector('.summary').textContent = d.summary;
+      if (d.summary && area.dataset.page !== 'our-artworks') area.querySelector('.summary').textContent = d.summary;
     }).catch(function (err) { console.error(err); });
   });
 })();
