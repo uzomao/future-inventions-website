@@ -3,16 +3,20 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import EventCard from '../../components/EventCard.astro';
 import { getEvents } from '../../lib/content.js';
-const events = getEvents();
+import { getContent, hl } from '../../lib/pages.js';
+import { nav } from '../../lib/nav.js';
+const c = await getContent('eventsPage');
+const { settings } = await nav();
+const events = await getEvents();
 const years = [...new Set(events.map((e) => e.year))];
 ---
 <Base title="Events">
 <section class="hero inner">
   <div class="wrap">
     <Header />
-    <div class="intro"><span class="where mono">London · Abuja · Online</span>
-      <h1 style="margin-top:22px">Events: <span class="hl">gather, learn,</span> imagine</h1>
-      <p class="lede">Lectures, reading groups, film screenings and hands-on design workshops.</p></div>
+    <div class="intro"><span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p></div>
   </div>
   <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-adinkrahene"/></svg>
 </section>
@@ -22,17 +26,17 @@ const years = [...new Set(events.map((e) => e.year))];
     <span class="kicker">Upcoming</span>
     <div id="upcoming">
       <div class="list" hidden></div>
-      <div class="next-banner" data-none style="margin-top:0"><div><span class="tag y mono">NEXT</span><h3 style="margin-top:12px">The Lab: fellowship opens 2027</h3><p style="margin:8px 0 0">No dated events right now. Lab details are announced in January 2027.</p></div><a class="btn" href="https://mailchi.mp/308351e614ad/sign-up-to-future-inventionss-mailing-list" target="_blank" rel="noopener noreferrer">Get the update</a></div>
+      <div class="next-banner" data-none style="margin-top:0"><div><span class="tag y mono">NEXT</span><h3 style="margin-top:12px">{c.nextTitle}</h3><p style="margin:8px 0 0">{c.nextText}</p></div><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>
     </div>
 
     <div class="book-cta invite">
-      <div><h2>Want to bring one of these workshops to your community, venue or organisation?</h2><p>Reach out and we can adapt it for you.</p></div>
-      <a class="btn dark" href="/work-with-us/#enquire">Work with us →</a>
+      <div><h2>{c.inviteTitle}</h2><p>{c.inviteText}</p></div>
+      <a class="btn dark" href="/work-with-us/#enquire">{c.inviteButton}</a>
     </div>
 
     <div style="margin-top:80px">
-      <span class="kicker">Archive</span>
-      <h2>Past <span class="hl p">events</span></h2>
+      <span class="kicker">{c.archiveKicker}</span>
+      <h2 set:html={hl(c.archiveHeading, 'p')} />
       <div class="filters" role="group" aria-label="Filter by place">
         <button type="button" aria-pressed="true" data-city="">All</button>
         <button type="button" aria-pressed="false" data-city="London">London</button>

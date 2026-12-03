@@ -1,0 +1,27 @@
+---
+// Pages built from blocks in Sanity. The site's own pages take priority over these.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import Block from '../components/Block.astro';
+import { getCustomPages, hl } from '../lib/pages.js';
+
+export async function getStaticPaths() {
+  return (await getCustomPages()).map((p) => ({ params: { page: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Base title={p.title}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro">{p.location && <span class="where mono">{p.location}</span>}
+      <h1 style="margin-top:22px" set:html={hl(p.headline)} />
+      {p.intro && <p class="lede">{p.intro}</p>}</div>
+  </div>
+  <Symbol name="aya" class="float" />
+</section>
+<main style="padding-bottom:60px">
+  {p.blocks.map((block) => <Block block={block} />)}
+</main>
+</Base>

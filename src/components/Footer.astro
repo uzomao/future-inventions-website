@@ -1,13 +1,13 @@
 ---
 import Links from './Links.astro';
-import { MAIN, CONTACT, HIRING } from '../lib/nav.js';
+import { nav } from '../lib/nav.js';
 import { ICONS } from '../lib/icons.js';
-import { INSTAGRAM, LINKEDIN } from '../lib/site.js';
-const social = [['Instagram', INSTAGRAM], ['LinkedIn', LINKEDIN]];
+const { main, footerExtra, contact, hiring, settings } = await nav();
+const social = [['Instagram', settings.instagram], ['LinkedIn', settings.linkedin]].filter((s) => s[1]);
 ---
 <footer><div class="wrap"><div class="cols">
-<div><Links items={MAIN.slice(0, 3)} /></div>
-<div><Links items={[MAIN[3], HIRING, CONTACT]} /></div>
+<div><Links items={main.slice(0, 3)} /></div>
+<div><Links items={[main[3], hiring, ...footerExtra, contact]} /></div>
 <div class="social">{social.map(([name, url]) => <a href={url} target="_blank" rel="noopener noreferrer" aria-label={name} set:html={ICONS[name]} />)}</div>
 </div>
 <div class="tiny mono"><span>© 2026 Future Inventions · London · Abuja · Online</span><span>Design preview, not final</span></div>

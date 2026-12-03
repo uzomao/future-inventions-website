@@ -1,0 +1,20 @@
+{
+  "name": "future-inventions-cms",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "sanity dev",
+    "login": "sanity login",
+    "import": "sanity exec scripts/import.js --with-user-token",
+    "check-import": "node scripts/check.js",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@portabletext/markdown": "^2.9.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
+  }
+}

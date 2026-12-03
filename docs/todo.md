@@ -13,7 +13,8 @@ To decide:
 
 ## Netlify
 
-- Preview `astro` on Netlify (branch deploy) and check the password page, pages and redirects before it replaces `lex-wip`.
+- Check the password page, pages and redirects on the Netlify preview while logged in.
+- Add a build hook so publishing in Sanity rebuilds the preview.
 - Watch credit use: each production deploy costs credits.
 
 ## Before launch (before `lex-wip` replaces `main`)
@@ -36,9 +37,11 @@ To decide:
 
 ## Content
 
-- Add team roles and Yaa's new bio once editors can publish (About shows "Role to be added").
+- Add team roles and Yaa's new bio in Sanity (About shows "Role to be added" until then).
+- Two Digital Colonialism events had a broken link (`about:blank`) that the import drops; add the right address.
 - Confirm The Studio description with Yaa and Uzoma.
 - `_pages/work-with-us.json` has new wording; pulling that file from `upstream` would overwrite it.
 - Eventbrite links missing on some events.
 - Instagram section on the home page is still a placeholder.
-- Set up Sanity, starting with Team and Events; the other pages after Uzoma's IA (see `cms-plan.md` and `page-list-draft.md`).
+- "Announcing Cycle Two" now shows in the home page's past events strip; hide it in Sanity if it shouldn't.
+- Sanity: Events, Team, Hiring roles, pages and settings are set up. The Studio is online at https://future-inventions.sanity.studio. Still to do: add a Netlify build hook so publishing rebuilds the site, invite Uzoma. All current pages have forms and are filled. A page builder ("New pages" in the Studio) is built; try it with a real page. After Uzoma's IA: editing the main menu and changes to the fixed pages (see `cms-plan.md` and `page-list-draft.md`).

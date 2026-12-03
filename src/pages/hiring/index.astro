@@ -3,7 +3,11 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import RoleCard from '../../components/RoleCard.astro';
 import { getRoles, isOpen } from '../../lib/content.js';
-const roles = getRoles();
+import { getContent, hl } from '../../lib/pages.js';
+import { nav } from '../../lib/nav.js';
+const c = await getContent('hiringPage');
+const { settings } = await nav();
+const roles = await getRoles();
 const anyOpen = roles.some(isOpen);
 const allOpen = roles.every(isOpen);
 ---
@@ -12,19 +16,19 @@ const allOpen = roles.every(isOpen);
   <div class="wrap">
     <Header />
     <div class="intro"><a class="back mono" href="/work-with-us/">← Work with us</a><br>
-      <span class="where mono">Join us</span>
-      <h1 style="margin-top:22px">Roles at <span class="hl">Future Inventions</span></h1>
-      <p class="lede">We’re a small team and primarily volunteer-run, but we hope there will be more paid opportunities as we grow. Check here for any that come up, or <a href="mailto:futureinventions.lab@gmail.com?subject=Volunteering">email us</a> if you’re looking to volunteer a few hours or support a specific event!</p></div>
+      <span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <div class="lede" set:html={c.introText} /></div>
   </div>
   <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-dwennimmen"/></svg>
 </section>
 
 <main class="block"><div class="wrap">
-    <span class="kicker">Open now</span><div id="open">
+    <span class="kicker">{c.openKicker}</span><div id="open">
       {roles.filter(isOpen).map((r) => <div data-closes={r.closes}><RoleCard role={r} open /></div>)}
-      <div class="next-banner" data-none hidden={anyOpen} style="margin-top:0"><div><h3 style="font-size:32px">No open roles right now</h3><p style="margin:8px 0 0">Join the mailing list to hear about the next one.</p></div><a class="btn" href="https://mailchi.mp/308351e614ad/sign-up-to-future-inventionss-mailing-list" target="_blank" rel="noopener noreferrer">Subscribe</a></div>
+      <div class="next-banner" data-none hidden={anyOpen} style="margin-top:0"><div><h3 style="font-size:32px">{c.noneTitle}</h3><p style="margin:8px 0 0">{c.noneText}</p></div><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.noneButton}</a></div>
     </div>
-    <div id="closedWrap" hidden={allOpen} style="margin-top:70px"><span class="kicker">Recently closed</span><div id="closed">{roles.filter((r) => !isOpen(r)).map((r) => <RoleCard role={r} />)}</div></div>
+    <div id="closedWrap" hidden={allOpen} style="margin-top:70px"><span class="kicker">{c.closedKicker}</span><div id="closed">{roles.filter((r) => !isOpen(r)).map((r) => <RoleCard role={r} />)}</div></div>
   </div></main>
 <script>
   // A role closes by itself once its closing time has passed, even before the next build.

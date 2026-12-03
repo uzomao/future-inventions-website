@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl } from '../lib/pages.js';
 import EventCard from '../components/EventCard.astro';
-import { getEvents, getPage, sections, md } from '../lib/content.js';
-const recent = getEvents().slice(0, 3);
-const resources = sections(getPage('_projects/community-technology-school').body).map((part) => {
-  const m = part.trim().match(/^# (.+?) Resource List\s*\n([\s\S]*)$/);
-  return m && { name: m[1].replace(/:$/, ''), html: md(m[2].replace(/!\[[^\]]*\]\([^)]*\)/g, '')) };
-}).filter(Boolean);
+import { getEvents } from '../lib/content.js';
+import { nav } from '../lib/nav.js';
+const c = await getContent('schoolPage');
+const { settings } = await nav();
+const recent = (await getEvents()).slice(0, 3);
+const colours = ['sky', 'green', 'yellow', 'pink'];
 ---
 <Base title="Community Technology School">
 <section class="hero inner">
@@ -15,49 +17,46 @@ const resources = sections(getPage('_projects/community-technology-school').body
     <Header />
     <div class="hero-grid photo-hero">
     <div class="intro"><a class="back mono" href="/what-we-do/">← What we do</a><br>
-      <span class="where mono">London · Abuja · Online</span>
-      <h1 style="margin-top:22px">Community <span class="hl">Technology</span> School</h1>
-      <p class="lede">Exploring technology critically, together. We centre Black people in our programming and welcome everyone with questions.</p></div>
-    <figure class="hero-shot"><img src="/assets/img/photos/group.webp" alt="A large group posing together after a session"></figure>
+      <span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p></div>
+    {c.heroImage && <figure class="hero-shot"><img src={c.heroImage.src} alt={c.heroImage.alt}></figure>}
     </div>
   </div>
-  <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-sankofa-two"/></svg>
+  <Symbol name="sankofa-two" class="float" />
 </section>
 
 <main>
-  <section class="block photos-first" style="padding-bottom:20px"><div class="wrap"><span class="kicker">In the room</span>
-    <h2>What a session <span class="hl">looks like</span></h2>
-    <div class="photos"><img class="rv" src="/assets/img/photos/sharing.webp" alt="Two people passing food at a gathering" loading="lazy"><img class="rv" src="/assets/img/photos/table.webp" alt="People talking around a lamp-lit table" loading="lazy"><img class="rv" src="/assets/img/photos/presenter.webp" alt="A presenter pointing at slides" loading="lazy"><img class="rv" src="/assets/img/photos/speaking.webp" alt="Someone speaking with their hands at a table" loading="lazy"><img class="rv" src="/assets/img/photos/laughing.webp" alt="Two people laughing at a table" loading="lazy"></div>
+  <section class="block photos-first" style="padding-bottom:20px"><div class="wrap"><span class="kicker">{c.photosKicker}</span>
+    <h2 set:html={hl(c.photosHeading)} />
+    <div class="photos">{c.photos.map((p) => p.image && <img class="rv" src={p.image.src} alt={p.image.alt} loading="lazy">)}</div>
   </div></section>
 
-  <section class="block"><div class="wrap"><span class="kicker">How we learn</span>
-    <h2>A multi-disciplinary <span class="hl p">approach</span></h2>
-    <div class="tiles"><div class="tile sky"><img class="tile-photo" src="/assets/img/photos/lecture.webp" alt="A speaker presenting to a seated audience" loading="lazy"><h3>Lectures</h3><p>An introduction to the topic, its histories and who it affects. No experience needed.</p></div><div class="tile green"><img class="tile-photo" src="/assets/img/photos/reading.webp" alt="People in discussion around a long table" loading="lazy"><h3>Reading groups / salons</h3><p>Short texts to read together, discuss and question.</p></div><div class="tile yellow"><img class="tile-photo" src="/assets/img/photos/screening.webp" alt="An audience facing a projector screen" loading="lazy"><h3>Film screenings</h3><p>Watch, then talk about what the film imagines.</p></div><div class="tile pink"><img class="tile-photo" src="/assets/img/photos/workshop.webp" alt="People making something together at a table" loading="lazy"><h3>Design workshops</h3><p>Make something together: a dataset, a digital garden, or even an imagined future.</p></div></div>
+  <section class="block"><div class="wrap"><span class="kicker">{c.methodsKicker}</span>
+    <h2 set:html={hl(c.methodsHeading, 'p')} />
+    <div class="tiles">{c.methods.map((m, i) => <div class={'tile ' + colours[i % 4]}>{m.image && <img class="tile-photo" src={m.image.src} alt={m.image.alt} loading="lazy">}<h3>{m.title}</h3><p>{m.text}</p></div>)}</div>
   </div></section>
 
-  <section class="block insta"><div class="wrap"><span class="kicker">Programme cycles</span>
-    <h2>What we've asked so far</h2>
+  <section class="block insta"><div class="wrap"><span class="kicker">{c.cyclesKicker}</span>
+    <h2 set:html={hl(c.cyclesHeading)} />
     <div class="tiles">
-      <div class="tile white"><span class="tag mono">2024–25</span><h3>What Is Technology?</h3><p>Digital colonialism, non-Western lineages of science, digital subcultures and speculative technological futures.</p></div>
-      <div class="tile yellow"><span class="tag mono">2025–26</span><h3>The Machine &amp; Me</h3><p>Critical AI literacy: how it works, whose knowledge it draws on, and what alternatives might exist.</p></div>
-      <div class="tile dashed"><span class="idea mono">Idea · not confirmed</span><h3>Next cycle</h3><p>Theme and dates to be announced. Suggest a question you want us to take on.</p><a class="btn" href="https://mailchi.mp/308351e614ad/sign-up-to-future-inventionss-mailing-list" target="_blank" rel="noopener noreferrer">Hear first</a></div>
+      {c.cycles.map((y, i) => <div class={'tile ' + ['white', 'yellow'][i % 2]}><span class="tag mono">{y.years}</span><h3>{y.title}</h3><p>{y.text}</p></div>)}
+      {c.nextTitle && <div class="tile dashed">{c.nextIdea && <span class="idea mono">Idea · not confirmed</span>}<h3>{c.nextTitle}</h3><p>{c.nextText}</p><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>}
     </div>
   </div></section>
 
-  <section class="nums"><div class="wrap"><div class="row three">
-    <div class="num"><div class="n">24</div><p>events across two programme cycles</p></div>
-    <div class="num"><div class="n">500+</div><p>people in our audience</p></div>
-    <div class="num"><div class="n">46%</div><p>come back to another event</p></div>
+  <section class="nums"><div class="wrap"><div class:list={['row', { three: c.numbers.length === 3 }]}>
+    {c.numbers.map((n) => <div class="num"><div class="n">{n.figure}</div><p>{n.title}</p></div>)}
   </div></div></section>
 
   <section class="block"><div class="wrap">
-    <div class="events-head"><div><span class="kicker">From the school</span><h2>Recent <span class="hl">gatherings</span></h2></div><a class="btn dark" href="/events/">All events</a></div>
+    <div class="events-head"><div><span class="kicker">{c.recentKicker}</span><h2 set:html={hl(c.recentHeading)} /></div><a class="btn dark" href="/events/">All events</a></div>
     <div class="list">{recent.map((e) => <EventCard event={e} />)}</div>
   </div></section>
 
-  <section class="block" style="padding-top:0"><div class="wrap"><span class="kicker">Syllabi</span>
-    <h2>Resource <span class="hl g">lists</span></h2>
-    <div id="resources">{resources.map((r) => <details class="fold"><summary>{r.name}</summary><div class="prose" set:html={r.html} /></details>)}</div>
+  <section class="block" style="padding-top:0"><div class="wrap"><span class="kicker">{c.resourcesKicker}</span>
+    <h2 set:html={hl(c.resourcesHeading, 'g')} />
+    <div id="resources">{c.resources.map((r) => <details class="fold"><summary>{r.title}</summary><div class="prose" set:html={r.body} /></details>)}</div>
   </div></section>
 </main>
 </Base>

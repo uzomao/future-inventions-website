@@ -1,38 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import { getPage, md, img } from '../lib/content.js';
-import { EMAIL } from '../lib/site.js';
-const d = getPage('_projects/our-book');
-// Paragraphs about the printed edition are shown in a box under the description.
-const found = [];
-const text = md(d.body.replace(/^\s*##\s.*\n/, '')).replace(/<p>[\s\S]*?<\/p>/g, (p) =>
-  /^(\d+ pages|Limited)/i.test(p.replace(/<[^>]+>/g, '').trim()) ? (found.push(p), '') : p);
-const details = found.join('');
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
+import { nav } from '../lib/nav.js';
+const c = await getContent('bookPage');
+const { settings } = await nav();
 ---
 <Base title="Our Book">
 <section class="hero inner">
   <div class="wrap">
     <Header />
-    <div class="intro"><span class="where mono">Our book · 2026</span>
-      <h1 style="margin-top:22px">Imagination <span class="hl">As Protocol</span></h1>
-      <p class="lede">A community technology guide.</p></div>
+    <div class="intro"><span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p></div>
   </div>
-  <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-mate-masie"/></svg>
+  <Symbol name="mate-masie" class="float" />
 </section>
 
 <main>
   <section class="block">
     <div class="wrap book-hero">
-      <div class="cover">{d.thumbnail && <img src={img(d.thumbnail)} alt="Imagination As Protocol, book cover">}</div>
+      <div class="cover">{c.cover && <img src={c.cover.src} alt={c.cover.alt}>}</div>
       <div>
-        <div class="prose" set:html={text} />
-        <div class="facts"><Fragment set:html={details} /><a class="btn" href={`mailto:${EMAIL}?subject=Imagination%20As%20Protocol`}>Ask about a copy →</a></div>
+        <div class="prose" set:html={c.body} />
+        <div class="facts"><Fragment set:html={c.details} /><a class="btn" href={`mailto:${settings.email}?subject=Imagination%20As%20Protocol`}>{c.button}</a></div>
       </div>
     </div>
   </section>
   <section class="block insta">
-    <div class="wrap"><span class="kicker">More from us</span><h2>Made <span class="hl" style="background:linear-gradient(transparent 12%,#fff 12% 90%,transparent 90%)">together</span></h2>
+    <div class="wrap"><span class="kicker">{c.moreKicker}</span><h2 set:html={hl(c.moreHeading, '', WHITE_MARK)} />
       <div class="btns" style="margin-top:26px"><a class="btn dark" href="/studio/">The Studio</a><a class="btn" href="/events/">Our events</a></div></div>
   </section>
 </main>

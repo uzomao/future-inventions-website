@@ -1,33 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl } from '../lib/pages.js';
+import { nav } from '../lib/nav.js';
+const c = await getContent('studioPage');
+const { settings } = await nav();
+const colours = ['sky', 'yellow', 'green', 'pink'];
 ---
 <Base title="The Studio">
 <section class="hero inner">
   <div class="wrap">
     <Header />
     <div class="intro"><a class="back mono" href="/what-we-do/">← What we do</a><br>
-      <span class="where mono">The Studio</span>
-      <h1 style="margin-top:22px">Things you can <span class="hl">play with</span>, learn from, and move with</h1>
-      <p class="lede">The Studio is the arm of Future Inventions that makes provotypes: early works built to provoke questions and conversation.</p><span class="idea mono" style="margin-top:18px">Idea · not confirmed</span></div>
+      <span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p>{c.introIdea && <span class="idea mono" style="margin-top:18px">Idea · not confirmed</span>}</div>
   </div>
-  <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-ananse-ntontan"/></svg>
+  <Symbol name="ananse-ntontan" class="float" />
 </section>
 
 <main>
   <section class="block"><div class="wrap">
-    <span class="kicker">Our artworks</span>
-    <article class="area sky">
-      <figure class="area-img"><img src="/assets/img/uploads/creativeintelligence-124.webp" alt="Our timelines, showing how digital networks build on top of community ones" loading="lazy"><figcaption class="mono">Our timelines, showing how digital networks build on top of community ones</figcaption></figure>
-      <div><span class="tag mono">2026</span><h2 style="margin-top:14px">Network as Infrastructure</h2><div class="summary"><p>An alternative history of community technology: a genealogy of community-owned communication infrastructures, tracing how Black, anti-colonial and grassroots traditions have imagined connection as a shared cultural practice.</p></div><p class="mono">Concept by Future Inventions · Designed by Laurent Yee</p></div>
-    </article>
-    <article class="area yellow">
-      <figure class="area-img"><img src="/assets/img/uploads/img_1160.webp" alt="Lex demonstrating Shape Shifter at the Creative Intelligence Festival, Southbank Centre" loading="lazy"><figcaption class="mono">Lex demonstrating Shape Shifter at the Creative Intelligence Festival, Southbank Centre</figcaption></figure>
-      <div><span class="tag mono">2026</span><h2 style="margin-top:14px">Shape Shifter</h2><div class="summary"><p>An interactive work that moves with you, mimicking how dance is both innate knowledge and transmitted through gathering and learning from one another.</p></div><p class="mono">Designed by Future Inventions</p></div>
-    </article>
+    <span class="kicker">{c.artworksKicker}</span>
+    {c.artworks.map((a, i) => (
+      <article class={'area ' + colours[i % 4]}>
+        {a.image && <figure class="area-img"><img src={a.image.src} alt={a.image.alt} loading="lazy"><figcaption class="mono">{a.image.alt}</figcaption></figure>}
+        <div><span class="tag mono">{a.year}</span><h2 style="margin-top:14px">{a.title}</h2><div class="summary"><p>{a.summary}</p></div><p class="mono">{a.credits}</p></div>
+      </article>
+    ))}
     <div class="tiles">
-      <div class="tile pink"><span class="idea mono">Idea · not confirmed</span><h3>Show our work</h3><p>Bring a work to your gallery, festival or classroom, with a workshop alongside it.</p><a class="btn" href="mailto:futureinventions.lab@gmail.com?subject=Showing%20an%20artwork">Talk to us</a></div>
-      <div class="tile dashed"><span class="idea mono">Idea · not confirmed</span><h3>Next work</h3><p>A space for what comes out of the Studio in 2027.</p><a class="btn" href="https://mailchi.mp/308351e614ad/sign-up-to-future-inventionss-mailing-list" target="_blank" rel="noopener noreferrer">Hear first</a></div>
+      {c.showTitle && <div class="tile pink">{c.showIdea && <span class="idea mono">Idea · not confirmed</span>}<h3>{c.showTitle}</h3><p>{c.showText}</p><a class="btn" href={`mailto:${settings.email}?subject=Showing%20an%20artwork`}>{c.showButton}</a></div>}
+      {c.nextTitle && <div class="tile dashed">{c.nextIdea && <span class="idea mono">Idea · not confirmed</span>}<h3>{c.nextTitle}</h3><p>{c.nextText}</p><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>}
     </div>
   </div></section>
 </main>

@@ -2,36 +2,28 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Symbol from '../components/Symbol.astro';
-import { getPage, sections, md, img } from '../lib/content.js';
-const d = getPage('_pages/about');
-// The About text is one block: intro, principles, then one part per person.
-const [first, second = '', ...people] = sections(d.body);
-// The intro is written as one block, so show each sentence as its own paragraph.
-const intro = md(first.trim().replace(/([.!?])\s+(?=[A-Z])/g, '$1\n\n'));
-// Anything after the list of principles is footnotes.
-const principles = md(second.replace(/^\s*We at Future Inventions:\s*/, '')).replace(/<\/ul>([\s\S]+)$/, '</ul><div class="notes">$1</div>');
-const team = people.map((part) => {
-  const lines = part.replace(/^\s*The team:\s*/, '').trim().split('\n');
-  return { name: lines.shift(), bio: md(lines.join('\n').trim()) };
-});
+import { getTeam } from '../lib/content.js';
+import { getContent, hl } from '../lib/pages.js';
+const c = await getContent('aboutPage');
+const team = await getTeam();
 const marks = ['sankofa-two', 'ananse-ntontan', 'mate-masie'];
 ---
 <Base title="Who we are">
 <section class="hero inner">
   <div class="wrap">
     <Header />
-    <div class="intro"><span class="where mono">London · Abuja · Online</span>
-      <h1 style="margin-top:22px">A collective <span class="hl">tech school</span>, seen through an afrocentric lens</h1></div>
+    <div class="intro"><span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} /></div>
   </div>
   <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-nkyinkyim"/></svg>
 </section>
 
 <main>
-  <div class="wrap wide-photo">{d.thumbnail && <img src={img(d.thumbnail)} alt="Future Inventions">}</div>
-  <section class="block"><div class="wrap"><span class="kicker">Who we are</span><div class="prose about-intro" set:html={intro} /></div></section>
-  <section class="principles"><div class="wrap"><span class="kicker" style="color:var(--yellow)">What we hold to</span><h2>We at <span class="hl g" style="color:var(--ink)">Future Inventions</span></h2><div set:html={principles} /></div></section>
-  <section class="block"><div class="wrap"><span class="kicker">The team</span><h2>Who's <span class="hl p">behind it</span></h2><div class="team">{team.map((p, i) => (
-    <div class="person-card"><div class="mark"><Symbol name={marks[i % 3]} /></div><h3>{p.name}</h3><span class="idea job mono">Role to be added</span><div class="prose" set:html={p.bio} /></div>
+  <div class="wrap wide-photo">{c.photo && <img src={c.photo.src} alt={c.photo.alt}>}</div>
+  <section class="block"><div class="wrap"><span class="kicker">{c.introKicker}</span><div class="prose about-intro" set:html={c.introText} /></div></section>
+  <section class="principles"><div class="wrap"><span class="kicker" style="color:var(--yellow)">{c.principlesKicker}</span><h2 set:html={hl(c.principlesHeading, 'g', 'color:var(--ink)')} /><div><Fragment set:html={c.principles} />{c.notes && <div class="notes" set:html={c.notes} />}</div></div></section>
+  <section class="block"><div class="wrap"><span class="kicker">{c.teamKicker}</span><h2 set:html={hl(c.teamHeading, 'p')} /><div class="team">{team.map((p, i) => (
+    <div class="person-card"><div class="mark"><Symbol name={marks[i % 3]} /></div><h3>{p.name}</h3>{p.role ? <span class="tag mono role-name">{p.role}</span> : <span class="idea job mono">Role to be added</span>}<div class="prose"><Fragment set:html={p.bio} />{p.website && <p><a href={p.website} target="_blank" rel="noopener noreferrer">WEBSITE</a></p>}</div></div>
   ))}</div></div></section>
 </main>
 </Base>
