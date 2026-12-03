@@ -1,8 +1,8 @@
 # Future Inventions: new website (in progress)
 
-This branch (`lex-wip`) holds the new design only. The current live site, with its Decap CMS, is on `main`.
+This branch (`lex-wip`) holds the new design only. The current live site, with its Decap CMS, is on `main` of the original repo (the `upstream` remote).
 
-Do not merge this branch into `main` until the new site is ready to replace the old one: it removes the old pages and the CMS. Bringing content updates from `main` into this branch is fine, for example `git checkout origin/main -- _pages/hiring.json`.
+Do not merge this branch into `main` until the new site is ready to replace the old one: it removes the old pages and the CMS. Bringing content updates from `main` into this branch is fine, for example `git fetch upstream && git checkout upstream/main -- _pages/hiring.json`.
 
 ## Run it locally
 
@@ -23,6 +23,10 @@ Then open http://localhost:8123.
     tools/          make-webp.py
     docs/           plans, notes and the to-do list
     netlify.toml    deployment settings
+
+## Preview password
+
+The Netlify preview asks for a password (`netlify/edge-functions/password.js`). Set `PREVIEW_PASSWORD` in the Netlify project's environment variables, then redeploy. Without it the site stays closed. The local server doesn't ask for it.
 
 ## Images
 

@@ -18,6 +18,7 @@ To decide:
 
 ## Before launch (before `lex-wip` replaces `main`)
 
+- Remove the password check (`netlify/edge-functions/password.js`) and the `PREVIEW_PASSWORD` setting in Netlify.
 - Remove the search blocks: the `X-Robots-Tag` header in `netlify.toml` and the `noindex` tag on each page.
 - Remove the "work in progress" labels and "(preview)" in page titles.
 - Redirect old addresses (`sessions.html?file=…`, `projects/…html`).
