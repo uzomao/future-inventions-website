@@ -6,10 +6,8 @@ import Symbol from '../components/Symbol.astro';
 import Block from '../components/Block.astro';
 import { getCustomPages, hl } from '../lib/pages.js';
 
-export async function getStaticPaths() {
-  return (await getCustomPages()).map((p) => ({ params: { page: p.slug }, props: { p } }));
-}
-const { p } = Astro.props;
+const p = (await getCustomPages()).find((x) => x.slug === Astro.params.page);
+if (!p) return Astro.rewrite('/404');
 ---
 <Base title={p.title}>
 <section class="hero inner">

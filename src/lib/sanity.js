@@ -1,11 +1,11 @@
-// Reading from Sanity while the site is built. Only published content is visible here.
+// Reading from Sanity when a page is visited. Only published content is visible here.
 import { createClient } from '@sanity/client';
 import { toHTML, uriLooksSafe, escapeHTML } from '@portabletext/to-html';
 import { projectId, dataset } from '../../cms/project.js';
 
 const client = createClient({ projectId, dataset, apiVersion: '2025-02-19', useCdn: false, perspective: 'published' });
 
-// If Sanity cannot be reached the build fails, and the previous version of the site stays up.
+// useCdn is off so a page made just after publishing never picks up the old wording.
 export const fromSanity = (query, params = {}) => client.fetch(query, params);
 
 export function imageUrl(ref) {

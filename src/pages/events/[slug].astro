@@ -4,11 +4,10 @@ import Header from '../../components/Header.astro';
 import Symbol from '../../components/Symbol.astro';
 import { getEvents, today } from '../../lib/content.js';
 
-export async function getStaticPaths() {
-  const list = await getEvents();
-  return list.map((e, i) => ({ params: { slug: e.slug }, props: { e, older: list[i + 1], newer: list[i - 1] } }));
-}
-const { e, older, newer } = Astro.props;
+const list = await getEvents();
+const i = list.findIndex((x) => x.slug === Astro.params.slug);
+if (i < 0) return Astro.rewrite('/404');
+const e = list[i], older = list[i + 1], newer = list[i - 1];
 const upcoming = e.day >= today();
 const venue = e.venue === 'Virtual' ? 'Online' : e.venue;
 const rows = [['Date', e.dateText], ['Venue', venue]].filter((r) => r[1]);
@@ -50,7 +49,7 @@ const body = e.html
   </div>
 </main>
 <script>
-  // Booking wording depends on today's date, which may be later than the last build.
+  // Booking wording depends on today's date, which may be later than when this copy of the page was made.
   const soon = document.querySelector<HTMLElement>('[data-day]')!.dataset.day! >= new Date().toLocaleDateString('en-CA');
   document.querySelectorAll('[data-book]').forEach((a) => { a.textContent = (soon ? 'Book on Eventbrite' : 'View on Eventbrite') + ' ↗'; });
   const invite = document.querySelector('[data-invite]');

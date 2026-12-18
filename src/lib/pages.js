@@ -4,6 +4,7 @@ import { defaults } from '../../cms/content/defaults.js';
 import { BLOCKS, TAKEN } from '../../cms/content/blocks.js';
 import { getPage, md, img } from './content.js';
 import { fromSanity, richText, imageUrl } from './sanity.js';
+import { perRequest } from './request.js';
 
 function shape(field, v, saved) {
   if (field.type === 'rich') return Array.isArray(v) ? richText(v) : md(v || '');
@@ -19,11 +20,7 @@ function shape(field, v, saved) {
 }
 const fields = (list, data, saved) => Object.fromEntries(list.map((f) => [f.name, shape(f, data[f.name], saved)]));
 
-let request;
-const saved = () => {
-  if (import.meta.env.DEV || !request) request = fromSanity('*[_id in $ids]', { ids: PAGES.map((p) => p.type) });
-  return request;
-};
+const saved = perRequest(() => fromSanity('*[_id in $ids]', { ids: PAGES.map((p) => p.type) }));
 
 export async function getContent(type) {
   const doc = (await saved()).find((d) => d._id === type);
@@ -48,8 +45,4 @@ async function loadCustomPages() {
     }),
   }));
 }
-let customRequest;
-export function getCustomPages() {
-  if (import.meta.env.DEV || !customRequest) customRequest = loadCustomPages();
-  return customRequest;
-}
+export const getCustomPages = perRequest(loadCustomPages);

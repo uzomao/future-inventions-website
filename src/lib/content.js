@@ -1,14 +1,15 @@
 // All content loading goes through this file, so moving to Sanity only means rewriting these functions.
-// It runs while the site is being built, not in the visitor's browser.
-import fs from 'node:fs';
-import path from 'node:path';
+// It runs on the server when a page is visited, not in the visitor's browser.
 import { marked } from 'marked';
 import sanitize from 'sanitize-html';
 import images from '../data/images.json';
 import { fromSanity, richText } from './sanity.js';
+import { perRequest } from './request.js';
 import { defaultRoles } from '../../cms/content/defaults.js';
 
-const read = (file) => JSON.parse(fs.readFileSync(path.join(process.cwd(), file), 'utf-8'));
+// The starting content files are packed into the server code, which cannot browse the project folder.
+const files = import.meta.glob(['/_sessions/*.json', '/_pages/*.json', '/_index/*.json'], { eager: true, import: 'default' });
+const read = (file) => files['/' + file];
 
 // Use the smaller WebP copy when there is one (see tools/make-webp.py); new uploads fall back to the original.
 export function img(src) {
@@ -74,7 +75,7 @@ async function loadEvents() {
       })
     // Like the live site, only events listed in the index are shown.
     : read('_index/sessions-list.json').sessions
-        .filter((slug) => fs.existsSync(path.join(process.cwd(), '_sessions', slug + '.json')))
+        .filter((slug) => read('_sessions/' + slug + '.json'))
         .map((slug) => shape(slug, read('_sessions/' + slug + '.json')));
   return list.sort((a, b) => b.day.localeCompare(a.day));
 }
@@ -91,10 +92,8 @@ async function loadTeam() {
   });
 }
 
-// Many pages ask for the same lists, so fetch once per build. The dev server asks again each time.
-const once = (load) => { let saved; return () => (import.meta.env.DEV ? load() : (saved ??= load())); };
-export const getEvents = once(loadEvents);
-export const getTeam = once(loadTeam);
+export const getEvents = perRequest(loadEvents);
+export const getTeam = perRequest(loadTeam);
 
 export const isOpen = (role) => Date.now() < Date.parse(role.closes);
 async function loadRoles() {
@@ -105,4 +104,4 @@ async function loadRoles() {
     : defaultRoles(getPage).map((r) => ({ ...r, body: md(r.body), howToApply: md(r.howToApply) }));
   return list;
 }
-export const getRoles = once(loadRoles);
+export const getRoles = perRequest(loadRoles);

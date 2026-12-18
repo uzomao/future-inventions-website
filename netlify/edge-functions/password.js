@@ -9,6 +9,8 @@ const OPEN = ['/assets/img/logo-future-inventions.webp', '/fonts/Awoma.otf', '/i
 export default async (request) => {
   const url = new URL(request.url);
   if (OPEN.includes(url.pathname)) return;
+  // Sanity cannot type a password. The function checks Sanity's signature instead.
+  if (url.pathname === '/.netlify/functions/sanity-publish') return;
 
   const password = Netlify.env.get('PREVIEW_PASSWORD');
   // Without a password set, stay closed rather than showing the site to everyone.

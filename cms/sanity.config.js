@@ -18,6 +18,13 @@ export default defineConfig({
   title: 'Future Inventions',
   projectId,
   dataset,
+  // Keep the Studio to writing and publishing: extra tools are switched off.
+  // This tidies the screens only; it does not limit what a person's role allows.
+  releases: { enabled: false },
+  scheduledDrafts: { enabled: false },
+  scheduledPublishing: { enabled: false },
+  tasks: { enabled: false },
+  announcements: { enabled: false },
   schema: {
     types: [event, person, role, richText, ...pageTypes, customPage, ...blockTypes],
     // New pages can start blank or from one of the starter layouts.
@@ -27,6 +34,7 @@ export default defineConfig({
     ],
   },
   document: {
+    comments: { enabled: false },
     actions: (all, { schemaType }) => (single.has(schemaType) ? all.filter((a) => ['publish', 'discardChanges', 'restore'].includes(a.action)) : all),
   },
   plugins: [

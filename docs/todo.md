@@ -14,8 +14,8 @@ To decide:
 ## Netlify
 
 - Check the password page, pages and redirects on the Netlify preview while logged in.
-- Add a build hook so publishing in Sanity rebuilds the preview.
-- Watch credit use: each production deploy costs credits.
+- Publishing without deploys is built but not yet live. In order: add `SANITY_WEBHOOK_SECRET` in Netlify, deploy `lex-wip`, point a Sanity webhook at `/.netlify/functions/sanity-publish` (see README), publish a test change, then remove the old "Sanity publish" build hook webhook.
+- Watch credit use: each production deploy costs credits, and visits now use a little compute.
 
 ## Before launch (before `lex-wip` replaces `main`)
 
@@ -44,4 +44,4 @@ To decide:
 - Eventbrite links missing on some events.
 - Instagram section on the home page is still a placeholder.
 - "Announcing Cycle Two" now shows in the home page's past events strip; hide it in Sanity if it shouldn't.
-- Sanity: Events, Team, Hiring roles, pages and settings are set up. The Studio is online at https://future-inventions.sanity.studio. Still to do: add a Netlify build hook so publishing rebuilds the site, invite Uzoma. All current pages have forms and are filled. A page builder ("New pages" in the Studio) is built; try it with a real page. After Uzoma's IA: editing the main menu and changes to the fixed pages (see `cms-plan.md` and `page-list-draft.md`).
+- Sanity: Events, Team, Hiring roles, pages and settings are set up. The Studio is online at https://future-inventions.sanity.studio. Still to do: invite Uzoma. All current pages have forms and are filled. A page builder ("New pages" in the Studio) is built; try it with a real page. After Uzoma's IA: editing the main menu and changes to the fixed pages (see `cms-plan.md` and `page-list-draft.md`).

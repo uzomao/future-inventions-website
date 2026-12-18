@@ -4,10 +4,8 @@ import Header from '../../components/Header.astro';
 import Symbol from '../../components/Symbol.astro';
 import { getRoles, isOpen } from '../../lib/content.js';
 
-export async function getStaticPaths() {
-  return (await getRoles()).map((r) => ({ params: { slug: r.slug }, props: { r } }));
-}
-const { r } = Astro.props;
+const r = (await getRoles()).find((x) => x.slug === Astro.params.slug);
+if (!r) return Astro.rewrite('/404');
 const open = isOpen(r);
 const openBody = r.body + r.howToApply;
 const closedBody = r.body;
@@ -31,7 +29,7 @@ const facts = [['Type', r.type], ['Dates', r.dates], ['Place', r.place], ['Time'
     <div><article class="prose event-text" data-open hidden={!open} set:html={openBody} /><article class="prose event-text" data-shut hidden={open} set:html={closedBody} /></div>
   </div></main>
 <script>
-  // A role closes by itself once its closing time has passed, even before the next build.
+  // A role closes by itself once its closing time has passed, even on a saved copy of the page.
   const open = Date.now() < Date.parse(document.querySelector<HTMLElement>('[data-closes]')!.dataset.closes!);
   document.querySelectorAll<HTMLElement>('[data-open]').forEach((e) => { e.hidden = !open; });
   document.querySelectorAll<HTMLElement>('[data-shut]').forEach((e) => { e.hidden = open; });

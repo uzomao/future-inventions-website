@@ -29,7 +29,12 @@ Then open http://localhost:4321. `npm run build` makes the finished site in `dis
     docs/           plans, notes and the to-do list
     netlify.toml    build and redirect settings
 
-Pages are built ahead of time, so a content change shows after the next build. Upcoming and past events, and open and closed roles, are also checked in the visitor's browser.
+Pages are put together on Netlify when someone visits, then saved there for up to a day. Publishing in Sanity calls `netlify/functions/sanity-publish.mjs`, which clears the saved copies, so no deploy is needed; only code changes are deployed. Old addresses are redirected in `src/lib/redirects.js`. Upcoming and past events, and open and closed roles, are also checked in the visitor's browser.
+
+To connect Sanity (once per site):
+
+1. In Netlify, add the environment variable `SANITY_WEBHOOK_SECRET` with a long random value, then deploy.
+2. In Sanity (sanity.io/manage, API, Webhooks), add a webhook to `https://<site address>/.netlify/functions/sanity-publish`: dataset `production`; triggers create, update and delete; drafts off; method POST; the same value as its secret.
 
 ## Preview password
 
@@ -45,6 +50,8 @@ After adding images, make the smaller copies and commit the results (needs `cweb
 
 Content is edited in Sanity (project `jre0vnb7`, dataset `production`): events, team, hiring roles, the wording and pictures of each page, and site settings. Editors sign in at https://future-inventions.sanity.studio (they need an invite to the Sanity project). After changing anything in `cms/`, run `npm run deploy` there to update it.
 
+Releases, scheduling, tasks, comments and announcements are switched off in `cms/sanity.config.js` to keep editing simple; that doesn't change what a role is allowed to do.
+
 The Studio's code lives in `cms/`:
 
     cd cms
@@ -54,7 +61,7 @@ The Studio's code lives in `cms/`:
 
 `npm run import` copies the starting content into Sanity. It only adds what is missing and never overwrites. `npm run check-import` shows what it would add without signing in.
 
-The site reads Sanity when it is built. Anything not yet in Sanity comes from the starting wording in `cms/content/defaults.js` and the JSON files; once it is in Sanity, editing those files no longer changes the site.
+The site reads Sanity when a page is visited. Anything not yet in Sanity comes from the starting wording in `cms/content/defaults.js` and the JSON files; once it is in Sanity, editing those files no longer changes the site.
 
 To add a field to a page: add it to `cms/content/spec.js` (the Studio form), give it starting wording in `cms/content/defaults.js`, and use it in the page in `src/pages/`. Layout, colours and symbols stay in the code, as does the main menu.
 
