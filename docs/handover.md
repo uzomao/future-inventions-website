@@ -50,6 +50,7 @@ If something is wrong, Netlify can publish the previous deploy again from the De
 
 ## Good to know
 
+- The Instagram pictures on the home page come through Behold (behold.so). Ask Lex to share or move that account.
 - On Netlify's credit plans, each live (production) deploy costs 15 credits. Branch deploys cost none to build. Running out of credits pauses the site.
 - Lex's preview at future-inventions-preview.netlify.app can be deleted once yours works.
 - More detail for developers is in [README.md](../README.md).

@@ -50,6 +50,8 @@ Releases, scheduling, tasks, comments and announcements are switched off in `cms
 
 Any page except Site settings can be duplicated (the menu beside Publish). The copy is listed under **Copies of pages**, keeps the same design, and needs its own name and web address. Lists on a copy, such as events, team and roles, are the same ones as on the original.
 
+The six Instagram boxes on the home page come from a Behold feed (`src/lib/instagram.js`). Whoever looks after the site needs the Behold login.
+
 The Studio's code lives in `cms/`:
 
     cd cms

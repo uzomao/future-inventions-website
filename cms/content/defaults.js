@@ -47,7 +47,7 @@ export function defaults(read) {
       numbers: [...numbers, { figure: '3', title: 'places: London, Abuja, online' }],
       eventsKicker: 'Events', eventsHeading: "What's on, *and what just happened*",
       nextShow: true, nextTitle: 'The Lab: fellowship opens 2027', nextText: 'Details announced January 2027.', nextButton: 'Get the update',
-      instagramKicker: 'Instagram', instagramHeading: 'Follow along *@handle*', instagramNote: 'Placeholder grid. Will show the latest posts once the account is connected.',
+      instagramKicker: 'Instagram', instagramHeading: 'Follow along *@futureinventions.lab*', instagramNote: 'Placeholder grid. Will show the latest posts once the account is connected.',
       projectsKicker: 'Projects', projectsHeading: "Things we've *made together*",
       projects: [
         { title: 'Imagination As Protocol', text: 'Our book: theory, case studies, exercise sheets and resources for imagining technologies otherwise. Multiple covers, so you start wherever you end up.', image: pic('/assets/img/uploads/unnamed.webp', 'Imagination as Protocol: A Community Technology Guide, book cover') },

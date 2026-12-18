@@ -12,7 +12,9 @@ export const onRequest = (context, next) => oneRequest(async () => {
     // Netlify keeps a copy until something is published (netlify/functions/sanity-publish.mjs clears it),
     // or for a day, so that "upcoming" and "past" move on by themselves. Browsers always check back.
     page.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
-    page.headers.set('Netlify-CDN-Cache-Control', 'public, durable, max-age=86400, stale-while-revalidate=604800');
+    // The home page is kept for an hour only, so new Instagram posts appear without anyone publishing.
+    const seconds = context.url.pathname === '/' ? 3600 : 86400;
+    page.headers.set('Netlify-CDN-Cache-Control', `public, durable, max-age=${seconds}, stale-while-revalidate=604800`);
     page.headers.set('Netlify-Cache-Tag', 'sanity');
   }
   return page;

@@ -4,11 +4,13 @@ import Header from '../components/Header.astro';
 import Symbol from '../components/Symbol.astro';
 import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
 import { getEvents } from '../lib/content.js';
+import { getInstagram } from '../lib/instagram.js';
 import { nav } from '../lib/nav.js';
 // A copy of this page, made in the Studio, passes its own wording and name.
 const c = Astro.props.copy ?? await getContent('homePage');
 const { settings } = await nav();
 const events = await getEvents();
+const posts = await getInstagram();
 const marks = [['sankofa-two', '/school/'], ['nkyinkyim', '/lab/'], ['mate-masie', '/book/'], ['ananse-ntontan', '/studio/']];
 const badges = ['adinkrahene', 'sesa-wo-suban', 'nyansapo'];
 const monthYear = (e) => [e.dateText.replace(/^\d+ /, ''), e.city].filter(Boolean).join(' · ').toUpperCase();
@@ -77,8 +79,11 @@ const monthYear = (e) => [e.dateText.replace(/^\d+ /, ''), e.city].filter(Boolea
   <div class="wrap">
     <span class="kicker">{c.instagramKicker}</span>
     <h2 class="rv" set:html={hl(c.instagramHeading, '', WHITE_MARK)} />
-    <div class="insta-grid">{[1, 2, 3, 4, 5, 6].map((n) => <div class="t rv">latest post {n}</div>)}</div>
-    <p class="mono" style="margin-top:22px">{c.instagramNote}</p>
+    <div class="insta-grid">{posts.length
+      ? posts.map((post) => <a class="t post rv" href={post.link} target="_blank" rel="noopener noreferrer"><img src={post.image} alt={post.alt} loading="lazy"></a>)
+      : [1, 2, 3, 4, 5, 6].map((n) => <div class="t rv">latest post {n}</div>)}</div>
+    {/* The starting note describes the placeholder boxes, so it goes once real posts show. */}
+    {!(posts.length && c.instagramNote.startsWith('Placeholder')) && <p class="mono" style="margin-top:22px">{c.instagramNote}</p>}
   </div>
 </section>
 
