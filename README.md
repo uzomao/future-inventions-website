@@ -52,6 +52,8 @@ Content is edited in Sanity (project `jre0vnb7`, dataset `production`): events, 
 
 Releases, scheduling, tasks, comments and announcements are switched off in `cms/sanity.config.js` to keep editing simple; that doesn't change what a role is allowed to do.
 
+Any page except Site settings can be duplicated (the menu beside Publish). The copy is listed under **Copies of pages**, keeps the same design, and needs its own name and web address. Lists on a copy, such as events, team and roles, are the same ones as on the original.
+
 The Studio's code lives in `cms/`:
 
     cd cms

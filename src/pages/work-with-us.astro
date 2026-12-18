@@ -4,13 +4,14 @@ import Header from '../components/Header.astro';
 import Symbol from '../components/Symbol.astro';
 import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
 import { nav } from '../lib/nav.js';
-const c = await getContent('workPage');
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('workPage');
 const { settings } = await nav();
 // Symbol and colour for each card, in order.
 const looks = [['sankofa-two', 'sky'], ['adinkrahene', 'green'], ['mate-masie', 'yellow'], ['ananse-ntontan', 'pink']];
 const form = encodeURIComponent(c.tallyId);
 ---
-<Base title="Work with us">
+<Base title={Astro.props.title ?? 'Work with us'}>
 <section class="hero inner">
   <div class="wrap">
     <Header />

@@ -4,10 +4,11 @@ import Header from '../components/Header.astro';
 import Symbol from '../components/Symbol.astro';
 import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
 import { nav } from '../lib/nav.js';
-const c = await getContent('bookPage');
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('bookPage');
 const { settings } = await nav();
 ---
-<Base title="Our Book">
+<Base title={Astro.props.title ?? 'Our Book'}>
 <section class="hero inner">
   <div class="wrap">
     <Header />

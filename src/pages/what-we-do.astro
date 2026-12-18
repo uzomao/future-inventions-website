@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Symbol from '../components/Symbol.astro';
 import { getContent, hl } from '../lib/pages.js';
-const c = await getContent('whatWeDoPage');
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('whatWeDoPage');
 const looks = [['sky', 'sankofa-two', '/school/'], ['green', 'nkyinkyim', '/lab/'], ['yellow', 'mate-masie', '/book/'], ['pink', 'ananse-ntontan', '/studio/']];
 ---
-<Base title="What we do">
+<Base title={Astro.props.title ?? 'What we do'}>
 <section class="hero inner">
   <div class="wrap">
     <Header />

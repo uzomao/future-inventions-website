@@ -9,8 +9,10 @@ import { pageTypes } from './schemas/pages.js';
 import { customPage, blockTypes } from './schemas/customPage.js';
 import { PAGES } from './content/spec.js';
 import { LAYOUTS } from './content/layouts.js';
+import { COPYABLE, isOriginal } from './content/copies.js';
 
-// Each page exists exactly once, so it can be edited but not duplicated or deleted.
+// The site's own pages cannot be deleted or created from scratch. All but Site settings can be
+// duplicated, and a copy can be deleted like any other page.
 const single = new Set(PAGES.map((p) => p.type));
 
 export default defineConfig({
@@ -35,7 +37,13 @@ export default defineConfig({
   },
   document: {
     comments: { enabled: false },
-    actions: (all, { schemaType }) => (single.has(schemaType) ? all.filter((a) => ['publish', 'discardChanges', 'restore'].includes(a.action)) : all),
+    actions: (all, { schemaType, documentId }) => {
+      if (!single.has(schemaType)) return all;
+      const copyable = COPYABLE.includes(schemaType);
+      if (copyable && documentId && !isOriginal(documentId, schemaType)) return all;
+      const allowed = ['publish', 'discardChanges', 'restore', ...(copyable ? ['duplicate'] : [])];
+      return all.filter((a) => allowed.includes(a.action));
+    },
   },
   plugins: [
     structureTool({
@@ -49,6 +57,10 @@ export default defineConfig({
           S.listItem().title('Hiring roles').child(S.documentTypeList('role').title('Hiring roles')),
           S.divider(),
           S.listItem().title('Pages').child(S.list().title('Pages').items(PAGES.filter((p) => p.type !== 'siteSettings').map(page))),
+          S.listItem().title('Copies of pages').child(S.documentList().title('Copies of pages').apiVersion('2025-02-19')
+            .filter('_type in $types && !(_id in $originals)')
+            .params({ types: COPYABLE, originals: [...COPYABLE, ...COPYABLE.map((t) => 'drafts.' + t)] })
+            .initialValueTemplates([])),
           S.listItem().title('New pages').child(S.documentTypeList('customPage').title('New pages')
             .initialValueTemplates([...LAYOUTS.map((l) => l.id), 'customPage'].map((id) => S.initialValueTemplateItem(id)))),
           S.divider(),

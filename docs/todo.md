@@ -14,7 +14,7 @@ To decide:
 ## Netlify
 
 - Check the password page, pages and redirects on the Netlify preview while logged in.
-- Publishing without deploys is built but not yet live. In order: add `SANITY_WEBHOOK_SECRET` in Netlify, deploy `lex-wip`, point a Sanity webhook at `/.netlify/functions/sanity-publish` (see README), publish a test change, then remove the old "Sanity publish" build hook webhook.
+- Publishing without deploys is live on the preview (Sanity webhook clears saved pages). Repeat the webhook setup in README for the launch address.
 - Watch credit use: each production deploy costs credits, and visits now use a little compute.
 
 ## Before launch (before `lex-wip` replaces `main`)

@@ -5,15 +5,16 @@ import Symbol from '../components/Symbol.astro';
 import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
 import { getEvents } from '../lib/content.js';
 import { nav } from '../lib/nav.js';
-const c = await getContent('homePage');
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('homePage');
 const { settings } = await nav();
 const events = await getEvents();
 const marks = [['sankofa-two', '/school/'], ['nkyinkyim', '/lab/'], ['mate-masie', '/book/'], ['ananse-ntontan', '/studio/']];
 const badges = ['adinkrahene', 'sesa-wo-suban', 'nyansapo'];
 const monthYear = (e) => [e.dateText.replace(/^\d+ /, ''), e.city].filter(Boolean).join(' · ').toUpperCase();
 ---
-<Base title="Home">
-<section class="hero">
+<Base title={Astro.props.title ?? 'Home'}>
+<section class="hero home">
   <div class="wrap">
     <Header />
     <div class="hero-grid">

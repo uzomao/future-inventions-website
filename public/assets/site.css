@@ -184,7 +184,6 @@
   footer .credit a { text-underline-offset: 3px; }
 
   /* mock-up label */
-  .flag { position: fixed; right: 14px; bottom: 14px; z-index: 50; background: #000; color: #fff; padding: 8px 14px; border-radius: 30px; font-family: var(--mono); font-size: 12px; }
 
   /* scroll reveal */
   .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
@@ -271,6 +270,8 @@ nav.main a[aria-current="page"] { border-color: var(--yellow); }
 .person-card .mark { height: 150px; display: grid; place-items: center; border-radius: 16px; background: var(--sky); clip-path: var(--s1); margin-bottom: 18px; }
 .person-card:nth-child(2) .mark { background: var(--yellow); clip-path: var(--s2); } .person-card:nth-child(3) .mark { background: var(--pink); clip-path: var(--s3); }
 .person-card .mark svg { width: 78px; height: 78px; }
+.person-card .mark.photo { display: block; height: auto; aspect-ratio: 4 / 3; overflow: hidden; }
+.person-card .mark.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .person-card h3 { font-size: 30px; margin-bottom: 8px; }
 
 /* book */
@@ -452,3 +453,18 @@ main > .nums { margin-top: 56px; }
 .split .prose { margin-top: 18px; }
 .split > div:only-child { grid-column: 1 / -1; max-width: 68ch; }
 @media (max-width: 800px) { .split { grid-template-columns: 1fr; gap: 28px; } .split.left > img { order: 0; } }
+
+/* The home page's first section fills the screen. On wider screens the logo, headline and pictures
+   also shrink with the screen's height, so the buttons show without scrolling on a small laptop. */
+.hero.home { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.hero.home > .wrap { flex: 1; display: flex; flex-direction: column; }
+.hero.home .hero-grid { flex: 1; }
+@media (min-width: 901px) {
+  .hero.home { padding-bottom: 96px; }
+  .hero.home header.top { padding: clamp(12px, 2.2svh, 22px) 0; }
+  .hero.home .brand .logo { height: clamp(60px, 11svh, 104px); }
+  .hero.home .hero-grid { padding-top: 0; }
+  .hero.home h1 { font-size: clamp(40px, min(6.2vw, 7.8svh), 86px); margin-top: clamp(12px, 2svh, 22px) !important; }
+  .hero.home .lede { font-size: clamp(17px, 2.3svh, 20px); margin: clamp(14px, 2.6svh, 26px) 0; }
+  .hero.home .collage { height: clamp(400px, min(52vw, 100svh - 210px), 640px); }
+}

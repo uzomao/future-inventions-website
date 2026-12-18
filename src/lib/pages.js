@@ -2,6 +2,7 @@
 import { PAGES } from '../../cms/content/spec.js';
 import { defaults } from '../../cms/content/defaults.js';
 import { BLOCKS, TAKEN } from '../../cms/content/blocks.js';
+import { COPYABLE } from '../../cms/content/copies.js';
 import { getPage, md, img } from './content.js';
 import { fromSanity, richText, imageUrl } from './sanity.js';
 import { perRequest } from './request.js';
@@ -37,7 +38,7 @@ export const WHITE_MARK = 'background:linear-gradient(transparent 12%,#fff 12% 9
 // Pages built from blocks in Sanity.
 async function loadCustomPages() {
   const docs = await fromSanity('*[_type == "customPage" && defined(slug.current)] | order(title asc)');
-  return docs.filter((d) => /^[a-z0-9-]+$/.test(d.slug.current) && !TAKEN.includes(d.slug.current)).map((d) => ({
+  return docs.filter((d) => usable(d.slug.current)).map((d) => ({
     slug: d.slug.current, title: d.title || 'Untitled page', menu: d.menu, location: d.location || '', headline: d.headline || d.title || '', intro: d.intro || '',
     blocks: (d.blocks || []).flatMap((block) => {
       const kind = BLOCKS.find((b) => b.type === block._type);
@@ -46,3 +47,16 @@ async function loadCustomPages() {
   }));
 }
 export const getCustomPages = perRequest(loadCustomPages);
+
+const usable = (slug) => /^[a-z0-9-]+$/.test(slug) && !TAKEN.includes(slug);
+
+// Copies of the site's own pages, made with Duplicate in the Studio.
+async function loadCopies() {
+  const docs = await fromSanity('*[_type in $types && !(_id in $types) && defined(slug.current)] | order(title asc)', { types: COPYABLE });
+  return docs.filter((d) => usable(d.slug.current)).map((d) => ({
+    slug: d.slug.current, title: d.title || 'Untitled page', menu: d.menu, type: d._type,
+    content: fields(PAGES.find((p) => p.type === d._type).fields, d, true),
+  }));
+}
+export const getCopies = perRequest(loadCopies);
+

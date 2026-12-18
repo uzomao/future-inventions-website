@@ -80,10 +80,17 @@ async function loadEvents() {
   return list.sort((a, b) => b.day.localeCompare(a.day));
 }
 
+// A 4:3 crop around the point the editor marked, usually the face.
+function portrait({ photo, focus }) {
+  if (!photo) return '';
+  const point = focus ? `&crop=focalpoint&fp-x=${focus.x}&fp-y=${focus.y}` : '';
+  return `${photo}?w=800&h=600&fit=crop${point}&auto=format&q=80`;
+}
+
 async function loadTeam() {
-  const remote = await fromSanity('*[_type == "person"] | order(order asc, name asc){ name, role, bio, website }');
+  const remote = await fromSanity('*[_type == "person"] | order(order asc, name asc){ name, role, bio, website, "photo": photo.asset->url, "focus": photo.hotspot{ x, y } }');
   if (remote.length) {
-    return remote.map((p) => ({ name: p.name, role: p.role, website: p.website, bio: richText(p.bio) }));
+    return remote.map((p) => ({ name: p.name, role: p.role, website: p.website, bio: richText(p.bio), photo: portrait(p) }));
   }
   // The About text is one block: intro, principles, then one part per person.
   return sections(getPage('_pages/about').body).slice(2).map((part) => {

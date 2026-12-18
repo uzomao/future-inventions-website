@@ -4,18 +4,19 @@ import Header from '../components/Header.astro';
 import Symbol from '../components/Symbol.astro';
 import { getContent, hl } from '../lib/pages.js';
 import { nav } from '../lib/nav.js';
-const c = await getContent('studioPage');
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('studioPage');
 const { settings } = await nav();
 const colours = ['sky', 'yellow', 'green', 'pink'];
 ---
-<Base title="The Studio">
+<Base title={Astro.props.title ?? 'The Studio'}>
 <section class="hero inner">
   <div class="wrap">
     <Header />
     <div class="intro"><a class="back mono" href="/what-we-do/">← What we do</a><br>
       <span class="where mono">{c.location}</span>
       <h1 style="margin-top:22px" set:html={hl(c.headline)} />
-      <p class="lede">{c.intro}</p>{c.introIdea && <span class="idea mono" style="margin-top:18px">Idea · not confirmed</span>}</div>
+      <p class="lede">{c.intro}</p></div>
   </div>
   <Symbol name="ananse-ntontan" class="float" />
 </section>
@@ -30,8 +31,8 @@ const colours = ['sky', 'yellow', 'green', 'pink'];
       </article>
     ))}
     <div class="tiles">
-      {c.showTitle && <div class="tile pink">{c.showIdea && <span class="idea mono">Idea · not confirmed</span>}<h3>{c.showTitle}</h3><p>{c.showText}</p><a class="btn" href={`mailto:${settings.email}?subject=Showing%20an%20artwork`}>{c.showButton}</a></div>}
-      {c.nextTitle && <div class="tile dashed">{c.nextIdea && <span class="idea mono">Idea · not confirmed</span>}<h3>{c.nextTitle}</h3><p>{c.nextText}</p><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>}
+      {c.showTitle && <div class="tile pink"><h3>{c.showTitle}</h3><p>{c.showText}</p><a class="btn" href={`mailto:${settings.email}?subject=Showing%20an%20artwork`}>{c.showButton}</a></div>}
+      {c.nextTitle && <div class="tile dashed"><h3>{c.nextTitle}</h3><p>{c.nextText}</p><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>}
     </div>
   </div></section>
 </main>

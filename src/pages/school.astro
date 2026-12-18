@@ -6,12 +6,13 @@ import { getContent, hl } from '../lib/pages.js';
 import EventCard from '../components/EventCard.astro';
 import { getEvents } from '../lib/content.js';
 import { nav } from '../lib/nav.js';
-const c = await getContent('schoolPage');
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('schoolPage');
 const { settings } = await nav();
 const recent = (await getEvents()).slice(0, 3);
 const colours = ['sky', 'green', 'yellow', 'pink'];
 ---
-<Base title="Community Technology School">
+<Base title={Astro.props.title ?? 'Community Technology School'}>
 <section class="hero inner">
   <div class="wrap">
     <Header />
@@ -41,7 +42,7 @@ const colours = ['sky', 'green', 'yellow', 'pink'];
     <h2 set:html={hl(c.cyclesHeading)} />
     <div class="tiles">
       {c.cycles.map((y, i) => <div class={'tile ' + ['white', 'yellow'][i % 2]}><span class="tag mono">{y.years}</span><h3>{y.title}</h3><p>{y.text}</p></div>)}
-      {c.nextTitle && <div class="tile dashed">{c.nextIdea && <span class="idea mono">Idea · not confirmed</span>}<h3>{c.nextTitle}</h3><p>{c.nextText}</p><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>}
+      {c.nextTitle && <div class="tile dashed"><h3>{c.nextTitle}</h3><p>{c.nextText}</p><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>}
     </div>
   </div></section>
 

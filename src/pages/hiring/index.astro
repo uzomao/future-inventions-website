@@ -5,13 +5,14 @@ import RoleCard from '../../components/RoleCard.astro';
 import { getRoles, isOpen } from '../../lib/content.js';
 import { getContent, hl } from '../../lib/pages.js';
 import { nav } from '../../lib/nav.js';
-const c = await getContent('hiringPage');
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('hiringPage');
 const { settings } = await nav();
 const roles = await getRoles();
 const anyOpen = roles.some(isOpen);
 const allOpen = roles.every(isOpen);
 ---
-<Base title="Hiring">
+<Base title={Astro.props.title ?? 'Hiring'}>
 <section class="hero inner">
   <div class="wrap">
     <Header />

@@ -4,11 +4,12 @@ import Header from '../components/Header.astro';
 import Symbol from '../components/Symbol.astro';
 import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
 import { nav } from '../lib/nav.js';
-const c = await getContent('labPage');
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('labPage');
 const { settings } = await nav();
 const colours = ['sky', 'green', 'yellow', 'pink', 'orange', 'white'];
 ---
-<Base title="The Lab">
+<Base title={Astro.props.title ?? 'The Lab'}>
 <section class="hero inner">
   <div class="wrap">
     <Header />
@@ -33,11 +34,11 @@ const colours = ['sky', 'green', 'yellow', 'pink', 'orange', 'white'];
     <div class="tiles">{c.perks.map((p, i) => <div class={'tile ' + colours[i % 6]}><h3>{p.title}</h3><p>{p.text}</p></div>)}</div>
   </div></section>
 
-  <section class="block"><div class="wrap">{c.stepsIdea && <span class="idea mono">Idea · not confirmed</span>}<span class="kicker">{c.stepsKicker}</span><h2 set:html={hl(c.stepsHeading, 'p')} />
+  <section class="block"><div class="wrap"><span class="kicker">{c.stepsKicker}</span><h2 set:html={hl(c.stepsHeading, 'p')} />
     <ol class="steps">{c.steps.map((s) => <li><span class="tag mono">{s.when}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
   </div></section>
 
-  <section class="block" style="padding-top:0"><div class="wrap">{c.faqIdea && <span class="idea mono">Idea · not confirmed</span>}<span class="kicker">{c.faqKicker}</span><h2 set:html={hl(c.faqHeading)} />
+  <section class="block" style="padding-top:0"><div class="wrap"><span class="kicker">{c.faqKicker}</span><h2 set:html={hl(c.faqHeading)} />
     {c.faqs.map((q) => <details class="fold"><summary>{q.title}</summary><div class="prose" set:html={q.answer} /></details>)}
   </div></section>
 </main>

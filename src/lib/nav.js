@@ -1,9 +1,9 @@
-import { getContent, getCustomPages } from './pages.js';
+import { getContent, getCustomPages, getCopies } from './pages.js';
 
 // Each link is [address, label, optional class].
 export async function nav() {
   const settings = await getContent('siteSettings');
-  const extra = await getCustomPages();
+  const extra = [...await getCustomPages(), ...await getCopies()];
   const links = (where) => extra.filter((p) => where.includes(p.menu)).map((p) => [`/${p.slug}/`, p.title]);
   return {
     settings,

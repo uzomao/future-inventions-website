@@ -9,7 +9,8 @@ const r = (name, title, extra) => f(name, 'rich', title, extra);
 const i = (name, title) => f(name, 'image', title);
 const b = (name, title) => f(name, 'boolean', title);
 const list = (name, title, of, extra) => f(name, 'list', title, { of, ...extra });
-const idea = (name) => b(name, 'Show the "Idea · not confirmed" label');
+// The "Idea · not confirmed" labels were removed. Their switches stay, hidden, so saved pages show no warnings.
+const idea = (name) => f(name, 'boolean', 'Idea, not confirmed', { hidden: true });
 const section = (prefix, label) => [s(prefix + 'Kicker', label + ': small label'), h(prefix + 'Heading', label + ': heading')];
 const hero = [s('location', 'Top: small label'), h('headline', 'Top: headline'), t('intro', 'Top: introduction')];
 

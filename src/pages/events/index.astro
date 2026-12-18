@@ -5,12 +5,13 @@ import EventCard from '../../components/EventCard.astro';
 import { getEvents } from '../../lib/content.js';
 import { getContent, hl } from '../../lib/pages.js';
 import { nav } from '../../lib/nav.js';
-const c = await getContent('eventsPage');
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('eventsPage');
 const { settings } = await nav();
 const events = await getEvents();
 const years = [...new Set(events.map((e) => e.year))];
 ---
-<Base title="Events">
+<Base title={Astro.props.title ?? 'Events'}>
 <section class="hero inner">
   <div class="wrap">
     <Header />
