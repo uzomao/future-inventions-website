@@ -1,6 +1,6 @@
 # Handover: the new Future Inventions website
 
-For Uzoma. The new site is on the `lex-wip` branch. `main` is still the current live site and has not been changed.
+For Uzoma. The new site will be at https://future-inventions.net/. It is on the `lex-wip` branch. `main` is still the current live site and has not been changed.
 
 ## How it works
 
@@ -43,8 +43,8 @@ First:
 Then:
 
 1. Merge `lex-wip` into `main`. This replaces the current site and its old editor.
-2. Point the Sanity webhook at `https://<your domain>/.netlify/functions/sanity-publish`.
-3. Publish a test change, and try a few old links.
+2. Point the Sanity webhook at `https://future-inventions.net/.netlify/functions/sanity-publish`.
+3. Publish a test change, and try a few old links, including https://future-inventions.net/lab (the open call poster address).
 
 If something is wrong, Netlify can publish the previous deploy again from the Deploys page.
 
