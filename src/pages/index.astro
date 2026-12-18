@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
+import { getEvents } from '../lib/content.js';
+import { nav } from '../lib/nav.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('homePage');
+const { settings } = await nav();
+const events = await getEvents();
+const marks = [['sankofa-two', '/school/'], ['nkyinkyim', '/lab/'], ['mate-masie', '/book/'], ['ananse-ntontan', '/studio/']];
+const badges = ['adinkrahene', 'sesa-wo-suban', 'nyansapo'];
+const monthYear = (e) => [e.dateText.replace(/^\d+ /, ''), e.city].filter(Boolean).join(' · ').toUpperCase();
+---
+<Base title={Astro.props.title ?? 'Home'}>
+<section class="hero home">
+  <div class="wrap">
+    <Header />
+    <div class="hero-grid">
+      <div>
+        <span class="where mono">{c.location}</span>
+        <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+        <p class="lede">{c.intro}</p>
+        <div class="btns"><a class="btn" href="#events">{c.buttonEvents}</a><a class="btn dark" href="/what-we-do/">{c.buttonMore}</a></div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="blob b-yellow"></div><div class="blob b-orange"></div><div class="blob b-pink"></div><div class="blob b-green"></div>
+        {c.cutout1 && <img class="person p1" src={c.cutout1.src} alt="">}
+        {c.cutout3 && <img class="person p3" src={c.cutout3.src} alt="">}
+        {c.cutout2 && <img class="person p2" src={c.cutout2.src} alt="">}
+        <img class="sank" src="/assets/img/sankofa.webp" alt="">
+        <Symbol name="dwennimmen" class="float f1" />
+        <Symbol name="aya" class="float f2" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="areas">
+  <div class="wrap">
+    <span class="kicker">{c.areasKicker}</span>
+    <h2 class="rv" set:html={hl(c.areasHeading, 'p')} />
+    <div class="cards">{c.areas.map((a, i) => (
+      <a class="card rv" href={marks[i % 4][1]}><Symbol name={marks[i % 4][0]} class="sym" /><h3>{a.title}</h3><Fragment set:html={a.text} /><span class="go">{a.link}</span></a>
+    ))}</div>
+    <p class="mono" style="margin-top:28px;opacity:.7">{c.areasNote}</p>
+  </div>
+</section>
+
+<section class="nums">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--yellow)">{c.numbersKicker}</span>
+    <h2 class="rv" set:html={hl(c.numbersHeading, 'g', 'color:var(--ink)')} />
+    <div class="row">{c.numbers.map((n) => <div class="num rv"><div class="n">{n.figure}</div><p>{n.title}</p></div>)}</div>
+  </div>
+</section>
+
+<section class="block" id="events">
+  <div class="wrap">
+    <div class="events-head">
+      <div><span class="kicker">{c.eventsKicker}</span><h2 class="rv" set:html={hl(c.eventsHeading)} /></div>
+      <a class="btn dark" href="/events/">All events</a>
+    </div>
+    {c.nextShow && <div class="next-banner rv">
+      <div><span class="tag y mono">NEXT</span><h3 style="margin-top:12px">{c.nextTitle}</h3><p style="margin:8px 0 0">{c.nextText}</p></div>
+      <a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a>
+    </div>}
+    <div class="ev-grid">{events.slice(0, 3).map((e, i) => (
+      <a class="ev rv" href={`/events/${e.slug}/`}><Symbol name={badges[i]} class="badge" /><div class="shot"><img src={e.image} alt=""></div>
+        <div class="meta"><span class="tag mono">{e.dateText.toUpperCase()}</span><h3>{e.title}</h3><span class="mono">{e.venue === 'Virtual' ? 'Online' : e.venue}</span></div></a>
+    ))}</div>
+  </div>
+</section>
+
+<section class="block insta">
+  <div class="wrap">
+    <span class="kicker">{c.instagramKicker}</span>
+    <h2 class="rv" set:html={hl(c.instagramHeading, '', WHITE_MARK)} />
+    <div class="insta-grid">{[1, 2, 3, 4, 5, 6].map((n) => <div class="t rv">latest post {n}</div>)}</div>
+    <p class="mono" style="margin-top:22px">{c.instagramNote}</p>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <span class="kicker">{c.projectsKicker}</span>
+    <h2 class="rv" set:html={hl(c.projectsHeading, 'p')} />
+    <div class="proj-grid">{c.projects.map((p, i) => (
+      <a class={'proj rv ' + (i === 0 ? 'book' : 'art')} href={i === 0 ? '/book/' : '/studio/'}>
+        {p.image && (i === 0 ? <img class="book-img" src={p.image.src} alt={p.image.alt}> : <div class="photo"><img src={p.image.src} alt={p.image.alt}></div>)}
+        <h3>{p.title}</h3><p>{p.text}</p>
+      </a>
+    ))}</div>
+  </div>
+</section>
+
+<section class="strip" id="archive">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--yellow)">{c.archiveKicker}</span>
+    <h2 class="rv" set:html={hl(c.archiveHeading)} />
+  </div>
+  <div class="rail">{events.slice(3, 11).map((e) => (
+    <a href={`/events/${e.slug}/`}><div class="shot"><img src={e.image} alt=""></div><span>{e.title}</span><small>{monthYear(e)}</small></a>
+  ))}</div>
+</section>
+
+<section class="block news" id="join">
+  <div class="wrap news-grid">
+    <div>
+      <span class="kicker">{c.newsKicker}</span>
+      <h2 class="rv" set:html={hl(c.newsHeading, 'g')} />
+      <p>{c.newsText}</p>
+      <div class="btns"><a class="btn signup" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.newsButton}</a></div>
+    </div>
+    <div class="person-wrap" aria-hidden="true"><div class="blob"></div>{c.newsImage && <img src={c.newsImage.src} alt="">}</div>
+  </div>
+</section>
+</Base>

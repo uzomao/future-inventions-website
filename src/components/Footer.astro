@@ -1,0 +1,15 @@
+---
+import Links from './Links.astro';
+import { nav } from '../lib/nav.js';
+import { ICONS } from '../lib/icons.js';
+const { main, footerExtra, contact, hiring, settings } = await nav();
+const social = [['Instagram', settings.instagram], ['LinkedIn', settings.linkedin]].filter((s) => s[1]);
+---
+<footer><div class="wrap"><div class="cols">
+<div><Links items={main.slice(0, 3)} /></div>
+<div><Links items={[main[3], hiring, ...footerExtra, contact]} /></div>
+<div class="social">{social.map(([name, url]) => <a href={url} target="_blank" rel="noopener noreferrer" aria-label={name} set:html={ICONS[name]} />)}</div>
+</div>
+<div class="tiny mono"><span>© 2026 Future Inventions · London · Abuja · Online</span></div>
+<p class="credit mono">Adinkra symbols originate with the Akan peoples of Ghana and Côte d'Ivoire. Icons by Kevin Kweku Hagan, <a href="https://www.adinkraicons.dev" target="_blank" rel="noopener">adinkraicons.dev</a> (Apache 2.0).</p>
+</div></footer>

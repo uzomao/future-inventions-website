@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl } from '../lib/pages.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('whatWeDoPage');
+const looks = [['sky', 'sankofa-two', '/school/'], ['green', 'nkyinkyim', '/lab/'], ['yellow', 'mate-masie', '/book/'], ['pink', 'ananse-ntontan', '/studio/']];
+---
+<Base title={Astro.props.title ?? 'What we do'}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p></div>
+  </div>
+  <Symbol name="ananse-ntontan" class="float" />
+</section>
+
+<main class="block">
+  <div class="wrap" id="areas-list">
+    {c.areas.map((a, i) => {
+      const [colour, symbol, href] = looks[i % 4];
+      return <article class={'area ' + colour}>
+        <div class="area-img">{a.image && <img src={a.image.src} alt={a.image.alt} loading="lazy">}</div>
+        <div><Symbol name={symbol} class="sym" /><h2>{a.title}</h2><div class="prose summary">{a.summary}</div><a class="btn dark" href={href}>{a.button}</a></div>
+      </article>;
+    })}
+  </div>
+</main>
+</Base>

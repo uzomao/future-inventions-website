@@ -1,0 +1,46 @@
+---
+// One block of a page built in Sanity.
+import EventCard from './EventCard.astro';
+import { hl } from '../lib/pages.js';
+import { getEvents, today } from '../lib/content.js';
+
+const { block: b } = Astro.props;
+const colours = ['sky', 'green', 'yellow', 'pink', 'orange', 'white'];
+let events = [];
+if (b.type === 'eventsBlock') {
+  const now = today();
+  events = (await getEvents()).filter((e) => b.city === 'anywhere' || e.city === b.city);
+  events = b.show === 'upcoming' ? events.filter((e) => e.day >= now).reverse() : events.filter((e) => e.day < now);
+  events = events.slice(0, Number(b.count));
+}
+const external = /^https?:/.test(b.link || '');
+---
+{b.type === 'numbersBlock' && (
+  <section class="nums"><div class="wrap"><div class:list={['row', { three: b.numbers.length === 3 }]}>{b.numbers.map((n) => <div class="num"><div class="n">{n.figure}</div><p>{n.title}</p></div>)}</div></div></section>
+)}
+{b.type === 'bannerBlock' && (
+  <section class="block tight"><div class="wrap"><div class="next-banner" style="margin-top:0">
+    <div>{b.tag && <span class="tag y mono">{b.tag}</span>}<h3 style="margin-top:12px">{b.title}</h3>{b.text && <p style="margin:8px 0 0">{b.text}</p>}</div>
+    {b.button && b.link && <a class="btn" href={b.link} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{b.button}</a>}
+  </div></div></section>
+)}
+{!['numbersBlock', 'bannerBlock'].includes(b.type) && (
+  <section class="block tight"><div class="wrap">
+    {b.type === 'imageTextBlock' ? (
+      <div class:list={['split', b.side]}>
+        <div>{b.kicker && <span class="kicker">{b.kicker}</span>}{b.heading && <h2 set:html={hl(b.heading, 'p')} />}<div class="prose" set:html={b.body} /></div>
+        {b.image && <img src={b.image.src} alt={b.image.alt} loading="lazy">}
+      </div>
+    ) : (
+      <Fragment>
+        {b.kicker && <span class="kicker">{b.kicker}</span>}
+        {b.heading && <h2 set:html={hl(b.heading, 'p')} />}
+        {b.type === 'textBlock' && <div class="prose measure" set:html={b.body} />}
+        {b.type === 'cardsBlock' && <div class="tiles">{b.cards.map((c, i) => <div class={'tile ' + colours[i % 6]}>{c.image && <img class="tile-photo" src={c.image.src} alt={c.image.alt} loading="lazy">}<h3>{c.title}</h3><p>{c.text}</p></div>)}</div>}
+        {b.type === 'galleryBlock' && <div class="photos">{b.photos.map((p) => p.image && <img src={p.image.src} alt={p.image.alt} loading="lazy">)}</div>}
+        {b.type === 'eventsBlock' && (events.length ? <div class="list">{events.map((e) => <EventCard event={e} />)}</div> : <p class="empty">No events to show yet.</p>)}
+        {b.type === 'questionsBlock' && b.questions.map((q) => <details class="fold"><summary>{q.title}</summary><div class="prose" set:html={q.answer} /></details>)}
+      </Fragment>
+    )}
+  </div></section>
+)}

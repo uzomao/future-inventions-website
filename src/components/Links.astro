@@ -1,0 +1,9 @@
+---
+const { items } = Astro.props;
+const trim = (s) => s.replace(/(\.html)?\/?$/, '');
+const here = trim(Astro.url.pathname);
+---
+{items.map(([href, label, cls]) => {
+  const external = /^https?:/.test(href);
+  return <a href={href} class={cls} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} aria-current={trim(href) === here ? 'page' : undefined}>{label}</a>;
+})}

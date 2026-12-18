@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
+import { nav } from '../lib/nav.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('bookPage');
+const { settings } = await nav();
+---
+<Base title={Astro.props.title ?? 'Our Book'}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p></div>
+  </div>
+  <Symbol name="mate-masie" class="float" />
+</section>
+
+<main>
+  <section class="block">
+    <div class="wrap book-hero">
+      <div class="cover">{c.cover && <img src={c.cover.src} alt={c.cover.alt}>}</div>
+      <div>
+        <div class="prose" set:html={c.body} />
+        <div class="facts"><Fragment set:html={c.details} /><a class="btn" href={`mailto:${settings.email}?subject=Imagination%20As%20Protocol`}>{c.button}</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="block insta">
+    <div class="wrap"><span class="kicker">{c.moreKicker}</span><h2 set:html={hl(c.moreHeading, '', WHITE_MARK)} />
+      <div class="btns" style="margin-top:26px"><a class="btn dark" href="/studio/">The Studio</a><a class="btn" href="/events/">Our events</a></div></div>
+  </section>
+</main>
+</Base>

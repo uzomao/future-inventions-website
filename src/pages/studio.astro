@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl } from '../lib/pages.js';
+import { nav } from '../lib/nav.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('studioPage');
+const { settings } = await nav();
+const colours = ['sky', 'yellow', 'green', 'pink'];
+---
+<Base title={Astro.props.title ?? 'The Studio'}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><a class="back mono" href="/what-we-do/">← What we do</a><br>
+      <span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p></div>
+  </div>
+  <Symbol name="ananse-ntontan" class="float" />
+</section>
+
+<main>
+  <section class="block"><div class="wrap">
+    <span class="kicker">{c.artworksKicker}</span>
+    {c.artworks.map((a, i) => (
+      <article class={'area ' + colours[i % 4]}>
+        {a.image && <figure class="area-img"><img src={a.image.src} alt={a.image.alt} loading="lazy"><figcaption class="mono">{a.image.alt}</figcaption></figure>}
+        <div><span class="tag mono">{a.year}</span><h2 style="margin-top:14px">{a.title}</h2><div class="summary"><p>{a.summary}</p></div><p class="mono">{a.credits}</p></div>
+      </article>
+    ))}
+    <div class="tiles">
+      {c.showTitle && <div class="tile pink"><h3>{c.showTitle}</h3><p>{c.showText}</p><a class="btn" href={`mailto:${settings.email}?subject=Showing%20an%20artwork`}>{c.showButton}</a></div>}
+      {c.nextTitle && <div class="tile dashed"><h3>{c.nextTitle}</h3><p>{c.nextText}</p><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>}
+    </div>
+  </div></section>
+</main>
+</Base>

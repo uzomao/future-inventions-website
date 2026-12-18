@@ -1,0 +1,9 @@
+---
+import Links from './Links.astro';
+import { nav } from '../lib/nav.js';
+import { img } from '../lib/content.js';
+const { main, topExtra, contact, subscribe } = await nav();
+---
+<header class="top"><a class="brand" href="/" aria-label="Future Inventions home"><img class="logo" src={img('/images/logo-future-inventions.png')} alt="Future Inventions"></a>
+<button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav class="main" id="menu"><Links items={[...main, ...topExtra, [contact[0], contact[1], 'small-only'], subscribe]} /></nav></header>

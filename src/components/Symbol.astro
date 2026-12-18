@@ -1,0 +1,5 @@
+---
+// An Adinkra symbol from the shared sprite.
+const { name, class: cls = '' } = Astro.props;
+---
+<svg class:list={['adk', cls]} aria-hidden="true"><use href={'/assets/sprite.svg#adk-' + name}></use></svg>

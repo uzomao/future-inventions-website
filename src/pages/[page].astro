@@ -1,0 +1,42 @@
+---
+// Pages built from blocks in Sanity, and copies of the site's own pages. The originals take priority.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import Block from '../components/Block.astro';
+import { getCustomPages, getCopies, hl } from '../lib/pages.js';
+import Home from './index.astro';
+import About from './about.astro';
+import WhatWeDo from './what-we-do.astro';
+import School from './school.astro';
+import Lab from './lab.astro';
+import Book from './book.astro';
+import Studio from './studio.astro';
+import Work from './work-with-us.astro';
+import Events from './events/index.astro';
+import Hiring from './hiring/index.astro';
+
+const designs = { homePage: Home, aboutPage: About, whatWeDoPage: WhatWeDo, schoolPage: School, labPage: Lab, bookPage: Book, studioPage: Studio, workPage: Work, eventsPage: Events, hiringPage: Hiring };
+
+const p = (await getCustomPages()).find((x) => x.slug === Astro.params.page);
+const copy = p ? undefined : (await getCopies()).find((x) => x.slug === Astro.params.page);
+if (!p && !copy) return Astro.rewrite('/404');
+const Design = copy && designs[copy.type];
+---
+{copy ? <Design copy={copy.content} title={copy.title} /> : (
+<Base title={p.title}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro">{p.location && <span class="where mono">{p.location}</span>}
+      <h1 style="margin-top:22px" set:html={hl(p.headline)} />
+      {p.intro && <p class="lede">{p.intro}</p>}</div>
+  </div>
+  <Symbol name="aya" class="float" />
+</section>
+<main style="padding-bottom:60px">
+  {p.blocks.map((block) => <Block block={block} />)}
+</main>
+</Base>
+)}
+

@@ -1,0 +1,15 @@
+# New Future Inventions site (design in progress). The current live site is on main.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Keep search engines away until launch. Remove this block before launch.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Old addresses are redirected in src/lib/redirects.js.

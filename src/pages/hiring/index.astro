@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import RoleCard from '../../components/RoleCard.astro';
+import { getRoles, isOpen } from '../../lib/content.js';
+import { getContent, hl } from '../../lib/pages.js';
+import { nav } from '../../lib/nav.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('hiringPage');
+const { settings } = await nav();
+const roles = await getRoles();
+const anyOpen = roles.some(isOpen);
+const allOpen = roles.every(isOpen);
+---
+<Base title={Astro.props.title ?? 'Hiring'}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><a class="back mono" href="/work-with-us/">← Work with us</a><br>
+      <span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <div class="lede" set:html={c.introText} /></div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-dwennimmen"/></svg>
+</section>
+
+<main class="block"><div class="wrap">
+    <span class="kicker">{c.openKicker}</span><div id="open">
+      {roles.filter(isOpen).map((r) => <div data-closes={r.closes}><RoleCard role={r} open /></div>)}
+      <div class="next-banner" data-none hidden={anyOpen} style="margin-top:0"><div><h3 style="font-size:32px">{c.noneTitle}</h3><p style="margin:8px 0 0">{c.noneText}</p></div><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.noneButton}</a></div>
+    </div>
+    <div id="closedWrap" hidden={allOpen} style="margin-top:70px"><span class="kicker">{c.closedKicker}</span><div id="closed">{roles.filter((r) => !isOpen(r)).map((r) => <RoleCard role={r} />)}</div></div>
+  </div></main>
+<script>
+  // A role closes by itself once its closing time has passed, even before the next build.
+  const open = document.getElementById('open'), closed = document.getElementById('closed');
+  open.querySelectorAll('[data-closes]').forEach((box) => {
+    if (Date.now() < Date.parse(box.dataset.closes)) return;
+    const card = box.firstElementChild, tag = card.querySelector('.tag');
+    tag.textContent = 'Closed'; tag.classList.remove('y');
+    closed.prepend(card); box.remove();
+  });
+  open.querySelector('[data-none]').hidden = !!open.querySelector('[data-closes]');
+  document.getElementById('closedWrap').hidden = !closed.children.length;
+</script>
+</Base>

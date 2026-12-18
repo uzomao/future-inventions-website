@@ -3,3 +3,8 @@ images/.DS_Store
 /_sessions
 images/uploads
 /_index
+new img/
+node_modules/
+dist/
+.astro/
+.netlify/

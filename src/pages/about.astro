@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getTeam } from '../lib/content.js';
+import { getContent, hl } from '../lib/pages.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('aboutPage');
+const team = await getTeam();
+const marks = ['sankofa-two', 'ananse-ntontan', 'mate-masie'];
+---
+<Base title={Astro.props.title ?? 'Who we are'}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} /></div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-nkyinkyim"/></svg>
+</section>
+
+<main>
+  <div class="wrap wide-photo">{c.photo && <img src={c.photo.src} alt={c.photo.alt}>}</div>
+  <section class="block"><div class="wrap"><span class="kicker">{c.introKicker}</span><div class="prose about-intro" set:html={c.introText} /></div></section>
+  <section class="principles"><div class="wrap"><span class="kicker" style="color:var(--yellow)">{c.principlesKicker}</span><h2 set:html={hl(c.principlesHeading, 'g', 'color:var(--ink)')} /><div><Fragment set:html={c.principles} />{c.notes && <div class="notes" set:html={c.notes} />}</div></div></section>
+  <section class="block"><div class="wrap"><span class="kicker">{c.teamKicker}</span><h2 set:html={hl(c.teamHeading, 'p')} /><div class="team">{team.map((p, i) => (
+    <div class="person-card">{p.photo ? <div class="mark photo"><img src={p.photo} alt={p.name} loading="lazy"></div> : <div class="mark"><Symbol name={marks[i % 3]} /></div>}<h3>{p.name}</h3>{p.role ? <span class="tag mono role-name">{p.role}</span> : <span class="idea job mono">Role to be added</span>}<div class="prose"><Fragment set:html={p.bio} />{p.website && <p><a href={p.website} target="_blank" rel="noopener noreferrer">WEBSITE</a></p>}</div></div>
+  ))}</div></div></section>
+</main>
+</Base>

@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEvents } from '../../lib/content.js';
+import { getContent, hl } from '../../lib/pages.js';
+import { nav } from '../../lib/nav.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('eventsPage');
+const { settings } = await nav();
+const events = await getEvents();
+const years = [...new Set(events.map((e) => e.year))];
+---
+<Base title={Astro.props.title ?? 'Events'}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p></div>
+  </div>
+  <svg class="adk float" aria-hidden="true"><use href="/assets/sprite.svg#adk-adinkrahene"/></svg>
+</section>
+
+<main class="block">
+  <div class="wrap">
+    <span class="kicker">Upcoming</span>
+    <div id="upcoming">
+      <div class="list" hidden></div>
+      <div class="next-banner" data-none style="margin-top:0"><div><span class="tag y mono">NEXT</span><h3 style="margin-top:12px">{c.nextTitle}</h3><p style="margin:8px 0 0">{c.nextText}</p></div><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>
+    </div>
+
+    <div class="book-cta invite">
+      <div><h2>{c.inviteTitle}</h2><p>{c.inviteText}</p></div>
+      <a class="btn dark" href="/work-with-us/#enquire">{c.inviteButton}</a>
+    </div>
+
+    <div style="margin-top:80px">
+      <span class="kicker">{c.archiveKicker}</span>
+      <h2 set:html={hl(c.archiveHeading, 'p')} />
+      <div class="filters" role="group" aria-label="Filter by place">
+        <button type="button" aria-pressed="true" data-city="">All</button>
+        <button type="button" aria-pressed="false" data-city="London">London</button>
+        <button type="button" aria-pressed="false" data-city="Abuja">Abuja</button>
+        <button type="button" aria-pressed="false" data-city="Online">Online</button>
+      </div>
+      <div id="past" aria-live="polite">
+        {years.map((year) => <section data-group><h3 class="year">{year}</h3><div class="list">{events.filter((e) => e.year === year).map((e) => <EventCard event={e} />)}</div></section>)}
+        <p class="empty" data-empty hidden>No events here yet.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  // Sorting into upcoming and past happens in the browser, so it stays right between builds.
+  const past = document.getElementById('past'), upcoming = document.querySelector('#upcoming .list');
+  const today = new Date().toLocaleDateString('en-CA');
+  const next = [...past.querySelectorAll('.ev')].filter((e) => e.dataset.day >= today);
+  next.reverse().forEach((e) => upcoming.append(e));
+  upcoming.hidden = !next.length;
+  document.querySelector('#upcoming [data-none]').hidden = !!next.length;
+  const draw = (city) => {
+    past.querySelectorAll('.ev').forEach((e) => { e.hidden = !!city && e.dataset.city !== city; });
+    past.querySelectorAll('[data-group]').forEach((g) => { g.hidden = !g.querySelector('.ev:not([hidden])'); });
+    past.querySelector('[data-empty]').hidden = !!past.querySelector('.ev:not([hidden])');
+  };
+  document.querySelector('.filters').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    draw(b.dataset.city);
+  });
+  draw('');
+</script>
+</Base>

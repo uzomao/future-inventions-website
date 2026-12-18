@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl } from '../lib/pages.js';
+import EventCard from '../components/EventCard.astro';
+import { getEvents } from '../lib/content.js';
+import { nav } from '../lib/nav.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('schoolPage');
+const { settings } = await nav();
+const recent = (await getEvents()).slice(0, 3);
+const colours = ['sky', 'green', 'yellow', 'pink'];
+---
+<Base title={Astro.props.title ?? 'Community Technology School'}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="hero-grid photo-hero">
+    <div class="intro"><a class="back mono" href="/what-we-do/">← What we do</a><br>
+      <span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p></div>
+    {c.heroImage && <figure class="hero-shot"><img src={c.heroImage.src} alt={c.heroImage.alt}></figure>}
+    </div>
+  </div>
+  <Symbol name="sankofa-two" class="float" />
+</section>
+
+<main>
+  <section class="block photos-first" style="padding-bottom:20px"><div class="wrap"><span class="kicker">{c.photosKicker}</span>
+    <h2 set:html={hl(c.photosHeading)} />
+    <div class="photos">{c.photos.map((p) => p.image && <img class="rv" src={p.image.src} alt={p.image.alt} loading="lazy">)}</div>
+  </div></section>
+
+  <section class="block"><div class="wrap"><span class="kicker">{c.methodsKicker}</span>
+    <h2 set:html={hl(c.methodsHeading, 'p')} />
+    <div class="tiles">{c.methods.map((m, i) => <div class={'tile ' + colours[i % 4]}>{m.image && <img class="tile-photo" src={m.image.src} alt={m.image.alt} loading="lazy">}<h3>{m.title}</h3><p>{m.text}</p></div>)}</div>
+  </div></section>
+
+  <section class="block insta"><div class="wrap"><span class="kicker">{c.cyclesKicker}</span>
+    <h2 set:html={hl(c.cyclesHeading)} />
+    <div class="tiles">
+      {c.cycles.map((y, i) => <div class={'tile ' + ['white', 'yellow'][i % 2]}><span class="tag mono">{y.years}</span><h3>{y.title}</h3><p>{y.text}</p></div>)}
+      {c.nextTitle && <div class="tile dashed"><h3>{c.nextTitle}</h3><p>{c.nextText}</p><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.nextButton}</a></div>}
+    </div>
+  </div></section>
+
+  <section class="nums"><div class="wrap"><div class:list={['row', { three: c.numbers.length === 3 }]}>
+    {c.numbers.map((n) => <div class="num"><div class="n">{n.figure}</div><p>{n.title}</p></div>)}
+  </div></div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="events-head"><div><span class="kicker">{c.recentKicker}</span><h2 set:html={hl(c.recentHeading)} /></div><a class="btn dark" href="/events/">All events</a></div>
+    <div class="list">{recent.map((e) => <EventCard event={e} />)}</div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap"><span class="kicker">{c.resourcesKicker}</span>
+    <h2 set:html={hl(c.resourcesHeading, 'g')} />
+    <div id="resources">{c.resources.map((r) => <details class="fold"><summary>{r.title}</summary><div class="prose" set:html={r.body} /></details>)}</div>
+  </div></section>
+</main>
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
+import { nav } from '../lib/nav.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('workPage');
+const { settings } = await nav();
+// Symbol and colour for each card, in order.
+const looks = [['sankofa-two', 'sky'], ['adinkrahene', 'green'], ['mate-masie', 'yellow'], ['ananse-ntontan', 'pink']];
+const form = encodeURIComponent(c.tallyId);
+---
+<Base title={Astro.props.title ?? 'Work with us'}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="hero-grid photo-hero">
+    <div class="intro"><span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p>
+        <div class="btns" style="margin-top:28px"><a class="btn" href="#enquire">{c.button}</a></div></div>
+    {c.heroImage && <figure class="hero-shot"><img src={c.heroImage.src} alt={c.heroImage.alt}></figure>}
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="block"><div class="wrap"><span class="kicker">{c.offersKicker}</span><br>
+    <h2 set:html={hl(c.offersHeading, 'p')} />
+    <div class="tiles">{c.offers.map((o, i) => {
+      const [symbol, colour] = looks[i] || ['nkyinkyim', 'white'];
+      return <div class={'tile ' + colour}><Symbol name={symbol} class="offer-mark" /><h3>{o.title}</h3><p>{o.text}</p></div>;
+    })}</div>
+  </div></section>
+
+  <section class="block insta" id="enquire"><div class="wrap enquire">
+    <span class="kicker">{c.formKicker}</span>
+    <h2 set:html={hl(c.formHeading, '', WHITE_MARK)} />
+    <p>{c.formPrompt}</p>
+    <div class="form-card">
+      <iframe data-tally-src={`https://tally.so/embed/${form}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`} loading="lazy" width="100%" height="400" frameborder="0" title="Work with Future Inventions"></iframe>
+    </div>
+    <p class="mono">Form not showing? <a href={`https://tally.so/r/${form}`} target="_blank" rel="noopener noreferrer">Open it on Tally ↗</a> or <a href={`mailto:${settings.email}`}>email us</a>.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="next-banner" style="margin-top:0"><div><span class="tag y mono">HIRING</span><h3 style="margin-top:12px">{c.hiringTitle}</h3></div><a class="btn" href="/hiring/">{c.hiringButton}</a></div>
+  </div></section>
+</main>
+<script is:inline src="https://tally.so/widgets/embed.js"></script>
+</Base>

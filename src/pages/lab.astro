@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Symbol from '../components/Symbol.astro';
+import { getContent, hl, WHITE_MARK } from '../lib/pages.js';
+import { nav } from '../lib/nav.js';
+// A copy of this page, made in the Studio, passes its own wording and name.
+const c = Astro.props.copy ?? await getContent('labPage');
+const { settings } = await nav();
+const colours = ['sky', 'green', 'yellow', 'pink', 'orange', 'white'];
+---
+<Base title={Astro.props.title ?? 'The Lab'}>
+<section class="hero inner">
+  <div class="wrap">
+    <Header />
+    <div class="intro"><a class="back mono" href="/what-we-do/">← What we do</a><br>
+      <span class="where mono">{c.location}</span>
+      <h1 style="margin-top:22px" set:html={hl(c.headline)} />
+      <p class="lede">{c.intro}</p><div class="btns" style="margin-top:28px"><a class="btn" href={settings.mailingList} target="_blank" rel="noopener noreferrer">{c.button}</a></div></div>
+  </div>
+  <Symbol name="nkyinkyim" class="float" />
+</section>
+
+<main>
+  <section class="block"><div class="wrap lab-intro">
+    <div><span class="kicker">{c.aboutKicker}</span><h2 set:html={hl(c.aboutHeading, 'g')} />
+      <p>{c.aboutText}</p>
+      {c.statusTitle && <div class="next-banner" style="margin-top:26px"><div><span class="tag y mono">STATUS</span><h3 style="margin-top:12px;font-size:30px">{c.statusTitle}</h3></div></div>}</div>
+    <div class="collage small" aria-hidden="true"><div class="blob b-yellow"></div><div class="blob b-orange"></div><div class="blob b-green"></div>
+      {c.image && <img class="person two" src={c.image.src} alt="">}</div>
+  </div></section>
+
+  <section class="block insta"><div class="wrap"><span class="kicker">{c.perksKicker}</span><h2 set:html={hl(c.perksHeading, '', WHITE_MARK)} />
+    <div class="tiles">{c.perks.map((p, i) => <div class={'tile ' + colours[i % 6]}><h3>{p.title}</h3><p>{p.text}</p></div>)}</div>
+  </div></section>
+
+  <section class="block"><div class="wrap"><span class="kicker">{c.stepsKicker}</span><h2 set:html={hl(c.stepsHeading, 'p')} />
+    <ol class="steps">{c.steps.map((s) => <li><span class="tag mono">{s.when}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap"><span class="kicker">{c.faqKicker}</span><h2 set:html={hl(c.faqHeading)} />
+    {c.faqs.map((q) => <details class="fold"><summary>{q.title}</summary><div class="prose" set:html={q.answer} /></details>)}
+  </div></section>
+</main>
+</Base>
