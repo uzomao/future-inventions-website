@@ -36,7 +36,7 @@ The build settings are already in `netlify.toml`, so there is nothing else to se
 
 First:
 
-- Work through "Before launch" in [todo.md](todo.md), including letting search engines back in.
+- Work through "Before launch" in [todo.md](todo.md).
 - Check the placeholder wording in Sanity, and that people in photos are happy to appear.
 - Check `main` for anything added to the old site that still needs copying into Sanity.
 

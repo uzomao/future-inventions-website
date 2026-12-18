@@ -20,7 +20,6 @@ To decide:
 ## Before launch (before `lex-wip` replaces `main`)
 
 - Remove the `PREVIEW_PASSWORD` setting in Netlify (the password check is already gone).
-- Remove the search blocks: the `X-Robots-Tag` header in `netlify.toml` and the `noindex` tag in `src/layouts/Base.astro`.
 - Remove the "work in progress" labels and "(preview)" in page titles.
 - Test the redirects for old addresses in `netlify.toml` (`sessions.html?file=…`, `projects/…html`, `artworks`).
 - Have a way for editors to publish. The old Decap CMS (`admin/`) was removed from this branch.

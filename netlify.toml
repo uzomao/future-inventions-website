@@ -6,10 +6,4 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Keep search engines away until launch. Remove this block before launch.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
 # Old addresses are redirected in src/lib/redirects.js.

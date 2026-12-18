@@ -1,14 +1,14 @@
 ---
 import Footer from '../components/Footer.astro';
-const { title } = Astro.props;
+const { title, hidden } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{hidden && <meta name="robots" content="noindex">}
 <title>{title} | Future Inventions</title>
-<meta name="robots" content="noindex">
 <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
