@@ -36,10 +36,6 @@ To connect Sanity (once per site):
 1. In Netlify, add the environment variable `SANITY_WEBHOOK_SECRET` with a long random value, then deploy.
 2. In Sanity (sanity.io/manage, API, Webhooks), add a webhook to `https://<site address>/.netlify/functions/sanity-publish`: dataset `production`; triggers create, update and delete; drafts off; method POST; the same value as its secret.
 
-## Preview password
-
-The Netlify preview shows a password page (`netlify/edge-functions/password.js`). Set `PREVIEW_PASSWORD` in the Netlify project's environment variables, then redeploy. Without it the site stays closed. The local server doesn't ask for it.
-
 ## Images
 
 After adding images, make the smaller copies and commit the results (needs `cwebp`):

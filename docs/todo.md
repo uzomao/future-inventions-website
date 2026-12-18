@@ -13,13 +13,13 @@ To decide:
 
 ## Netlify
 
-- Check the password page, pages and redirects on the Netlify preview while logged in.
+- Check pages and redirects on the Netlify preview. The password was removed, so anyone with the link can see it.
 - Publishing without deploys is live on the preview (Sanity webhook clears saved pages). Repeat the webhook setup in README for the launch address.
 - Watch credit use: each production deploy costs credits, and visits now use a little compute.
 
 ## Before launch (before `lex-wip` replaces `main`)
 
-- Remove the password check (`netlify/edge-functions/password.js`) and the `PREVIEW_PASSWORD` setting in Netlify.
+- Remove the `PREVIEW_PASSWORD` setting in Netlify (the password check is already gone).
 - Remove the search blocks: the `X-Robots-Tag` header in `netlify.toml` and the `noindex` tag in `src/layouts/Base.astro`.
 - Remove the "work in progress" labels and "(preview)" in page titles.
 - Test the redirects for old addresses in `netlify.toml` (`sessions.html?file=…`, `projects/…html`, `artworks`).
